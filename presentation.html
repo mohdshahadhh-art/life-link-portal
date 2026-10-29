@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLink // Presentation Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #80181b;
+      --maroon-dark: #631215;
+      --cream: #faf6ee;
+      --white: #ffffff;
+      --dark: #1a1a1a;
+      --dim: #5c5c5c;
+      --pill: #2b2b2b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #111;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .deck-container {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      display: flex;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .display {
+      font-family: 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+
+    .clovers {
+      font-size: 1.25rem;
+      letter-spacing: 4px;
+      user-select: none;
+    }
+
+    .page-pill {
+      position: absolute;
+      bottom: 24px;
+      right: 28px;
+      background: var(--pill);
+      color: var(--white);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      z-index: 10;
+    }
+
+    /* SLIDE 1: INTRODUCTION */
+    .slide-1-left {
+      width: 54%;
+      background: var(--maroon);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+    }
+    .slide-1-right {
+      width: 46%;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 50px 40px 60px;
+      position: relative;
+    }
+    .slide-1-tech-card {
+      position: absolute;
+      top: 36px;
+      left: 54%;
+      transform: translateX(-50%);
+      background: var(--white);
+      border: 3px solid var(--maroon);
+      padding: 18px 26px;
+      text-align: center;
+      z-index: 5;
+      min-width: 170px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    /* SLIDE 2: PROBLEM STATEMENT */
+    .slide-2-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      padding: 50px 60px;
+      position: relative;
+    }
+    .slide-2-left {
+      width: 52%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 40px;
+    }
+    .slide-2-right {
+      width: 48%;
+      background: var(--maroon);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+    }
+    .box-slow-search {
+      background: var(--white);
+      border: 3px solid var(--maroon);
+      padding: 18px 24px;
+      text-align: center;
+      align-self: flex-end;
+      margin-top: 20px;
+      margin-right: 20px;
+      min-width: 160px;
+    }
+
+    /* SLIDE 3: COMPONENTS */
+    .slide-3-container {
+      width: 100%;
+      height: 100%;
+      padding: 40px 60px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .components-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-top: 36px;
+    }
+    .component-card-top {
+      background: var(--maroon);
+      color: var(--white);
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .component-desc {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--dark);
+    }
+
+    /* SLIDE 4: WORKFLOW */
+    .slide-4-container {
+      width: 100%;
+      height: 100%;
+      padding: 40px 60px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .workflow-step {
+      background: var(--white);
+      border: 2px solid var(--maroon);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* SLIDE 5: FEATURES */
+    .slide-5-container {
+      width: 100%;
+      height: 100%;
+      padding: 40px 60px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .slide-5-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 24px;
+      align-items: center;
+    }
+    .feature-maroon-banner {
+      background: var(--maroon);
+      color: var(--white);
+      padding: 45px 30px;
+      text-align: center;
+    }
+    .feature-category {
+      margin-bottom: 14px;
+    }
+    .feature-category h4 {
+      color: var(--maroon);
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .feature-category ul {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.82rem;
+      color: var(--dark);
+    }
+    .feature-category ul li {
+      margin-bottom: 3px;
+    }
+
+    /* SLIDE 6: CONCLUSION */
+    .slide-6-container {
+      width: 100%;
+      height: 100%;
+      background: var(--maroon);
+      color: var(--white);
+      padding: 50px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .conclusion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin: 10px 0;
+    }
+    .conclusion-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .conclusion-white-card {
+      background: var(--white);
+      color: var(--maroon);
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .conclusion-text {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--cream);
+      max-width: 250px;
+      line-height: 1.4;
+    }
+
+    /* Deck Controls Bar */
+    .controls-bar {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-top: 18px;
+    }
+    .ctrl-btn {
+      background: #27272a;
+      color: #fff;
+      border: 1px solid #3f3f46;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .ctrl-btn:hover {
+      background: var(--maroon);
+      border-color: var(--maroon);
+    }
+    .slide-counter {
+      color: #a1a1aa;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .controls-bar {
+        display: none !important;
+      }
+      .deck-container {
+        box-shadow: none;
+        max-width: 100%;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        page-break-after: always;
+        height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THE PRESENTATION DECK -->
+  <div class="deck-container" id="presentation-deck">
+
+    <!-- ==================== SLIDE 1: INTRODUCTION ==================== -->
+    <div class="slide active" id="slide-1">
+      <div class="slide-1-left">
+        <h1 class="display" style="font-size: 3.4rem; font-weight: 800; line-height: 1;">LIFELINK</h1>
+        <p style="font-size: 1.15rem; color: var(--cream); margin-top: 12px; font-weight: 500;">
+          Real-time emergency blood donation platform
+        </p>
+      </div>
+
+      <div class="slide-1-tech-card">
+        <div class="display" style="color: var(--maroon); font-size: 1.45rem; font-weight: 800;">Node.js</div>
+        <div style="color: var(--maroon); font-size: 1.1rem; font-weight: 600; margin-top: 4px; line-height: 1.3;">
+          Express<br>Vanilla JS
+        </div>
+      </div>
+
+      <div class="slide-1-right">
+        <div style="position: absolute; top: 32px; right: 36px;" class="clovers" style="color: var(--maroon);">♣ ♣ ♣</div>
+        <h2 class="display" style="color: var(--maroon); font-size: 2.4rem; font-weight: 800; margin-bottom: 16px;">
+          INTRODUCTION
+        </h2>
+        <p style="font-size: 0.95rem; line-height: 1.6; color: var(--dark);">
+          LifeLink is a full-stack, real-time emergency health informatics web application. It connects blood donors, patients and hospitals, finds compatible donors near a hospital within seconds, and alerts them simultaneously by SMS, WhatsApp and email.
+        </p>
+      </div>
+      <div class="page-pill">Page 1 / 6</div>
+    </div>
+
+    <!-- ==================== SLIDE 2: PROBLEM STATEMENT ==================== -->
+    <div class="slide" id="slide-2">
+      <div class="slide-2-container">
+        <div class="slide-2-left">
+          <div>
+            <h2 class="display" style="color: var(--maroon); font-size: 2.4rem; font-weight: 800; line-height: 1.1; margin-bottom: 18px;">
+              PROBLEM<br>STATEMENT
+            </h2>
+            <p style="font-size: 0.95rem; line-height: 1.6; color: var(--dark); max-width: 440px;">
+              Finding a compatible blood donor in an emergency is slow and manual. There is no quick way to locate nearby donors, check blood group compatibility and eligibility, and alert them in time, so patients and hospitals lose critical minutes.
+            </p>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+            <div class="clovers" style="color: var(--maroon); padding-bottom: 10px;">♣ ♣ ♣</div>
+            <div class="box-slow-search">
+              <div class="display" style="color: var(--maroon); font-size: 1.4rem; font-weight: 800;">Slow</div>
+              <div style="color: var(--maroon); font-size: 1.1rem; font-weight: 600; margin-top: 2px;">manual<br>search</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-2-right">
+          <h2 class="display" style="font-size: 2.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 14px;">
+            EVERY MINUTE MATTERS
+          </h2>
+          <p style="font-size: 1.15rem; color: var(--cream);">
+            Slow, manual donor search costs critical time.
+          </p>
+        </div>
+      </div>
+      <div class="page-pill">Page 2 / 6</div>
+    </div>
+
+    <!-- ==================== SLIDE 3: COMPONENTS USED ==================== -->
+    <div class="slide" id="slide-3">
+      <div class="slide-3-container">
+        <h2 class="display" style="color: var(--maroon); font-size: 2.4rem; font-weight: 800;">
+          COMPONENTS USED
+        </h2>
+
+        <div class="components-grid">
+          <!-- Column 1 -->
+          <div>
+            <div class="component-card-top">
+              <div class="display" style="font-size: 1.55rem; font-weight: 800;">FRONTEND</div>
+              <div style="font-size: 0.95rem; color: var(--cream); margin-top: 4px;">HTML - CSS - JS</div>
+            </div>
+            <div class="component-desc">
+              <strong style="color: var(--maroon); font-size: 0.95rem; display: block; margin-bottom: 4px;">FRONTEND</strong>
+              Vanilla JavaScript SPA with Leaflet.js and OpenStreetMap maps, split into a customer portal and an admin station.
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div>
+            <div class="component-card-top">
+              <div class="display" style="font-size: 1.55rem; font-weight: 800;">BACKEND</div>
+              <div style="font-size: 0.95rem; color: var(--cream); margin-top: 4px;">Node + Express</div>
+            </div>
+            <div class="component-desc">
+              <strong style="color: var(--maroon); font-size: 0.95rem; display: block; margin-bottom: 4px;">BACKEND</strong>
+              Express REST APIs with bcryptjs, google-auth-library and Nodemailer for secure login and email alerts.
+            </div>
+          </div>
+
+          <!-- Column 3 -->
+          <div>
+            <div class="component-card-top">
+              <div class="display" style="font-size: 1.55rem; font-weight: 800;">DATA</div>
+              <div style="font-size: 0.95rem; color: var(--cream); margin-top: 4px;">JSON store</div>
+            </div>
+            <div class="component-desc">
+              <strong style="color: var(--maroon); font-size: 0.95rem; display: block; margin-bottom: 4px;">DATABASE & SERVICES</strong>
+              Atomic JSON file database (db.json) with a seed backup, plus Google Identity, SMS and WhatsApp alert channels.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-pill">Page 3 / 6</div>
+    </div>
+
+    <!-- ==================== SLIDE 4: HOW IT WORKS ==================== -->
+    <div class="slide" id="slide-4">
+      <div class="slide-4-container">
+        <h2 class="display" style="color: var(--maroon); font-size: 2.4rem; font-weight: 800;">
+          HOW IT WORKS: 15KM DISPATCH
+        </h2>
+
+        <div class="workflow-grid">
+          <div class="workflow-step">
+            <div class="display" style="color: var(--maroon); font-size: 2rem; font-weight: 800;">01</div>
+            <div class="display" style="font-size: 0.95rem; font-weight: 800; color: var(--dark); margin: 6px 0 8px;">EMERGENCY BROADCAST</div>
+            <p style="font-size: 0.8rem; color: var(--dim); line-height: 1.45;">
+              Attendant posts emergency request (e.g., A+ needed at KVG Hospital Sullia).
+            </p>
+          </div>
+
+          <div class="workflow-step">
+            <div class="display" style="color: var(--maroon); font-size: 2rem; font-weight: 800;">02</div>
+            <div class="display" style="font-size: 0.95rem; font-weight: 800; color: var(--dark); margin: 6px 0 8px;">HAVERSINE RADAR</div>
+            <p style="font-size: 0.8rem; color: var(--dim); line-height: 1.45;">
+              Haversine formula calculates distance between hospital coordinates and donors; bounds search to 15 km.
+            </p>
+          </div>
+
+          <div class="workflow-step">
+            <div class="display" style="color: var(--maroon); font-size: 2rem; font-weight: 800;">03</div>
+            <div class="display" style="font-size: 0.95rem; font-weight: 800; color: var(--dark); margin: 6px 0 8px;">ABO/RH MATCHING</div>
+            <p style="font-size: 0.8rem; color: var(--dim); line-height: 1.45;">
+              Strict biological matrix check verifies compatible groups (O- gives to all, A+ takes A+, A-, O+, O-).
+            </p>
+          </div>
+
+          <div class="workflow-step">
+            <div class="display" style="color: var(--maroon); font-size: 2rem; font-weight: 800;">04</div>
+            <div class="display" style="font-size: 0.95rem; font-weight: 800; color: var(--dark); margin: 6px 0 8px;">MULTI BROADCAST</div>
+            <p style="font-size: 0.8rem; color: var(--dim); line-height: 1.45;">
+              Delivers alerts simultaneously across SMS, WhatsApp 1-click links, and Nodemailer HTML in &lt; 3 seconds.
+            </p>
+          </div>
+        </div>
+
+        <div class="clovers" style="color: var(--maroon); position: absolute; bottom: 28px; left: 60px;">♣ ♣ ♣</div>
+      </div>
+      <div class="page-pill">Page 4 / 6</div>
+    </div>
+
+    <!-- ==================== SLIDE 5: FEATURES ==================== -->
+    <div class="slide" id="slide-5">
+      <div class="slide-5-container">
+        <div>
+          <h2 class="display" style="color: var(--maroon); font-size: 2.4rem; font-weight: 800; line-height: 1;">
+            FEATURES
+          </h2>
+          <p style="font-size: 0.88rem; color: var(--dark); margin-top: 8px;">
+            LifeLink serves donors and patients on a public portal, and administrators on an isolated command station.
+          </p>
+        </div>
+
+        <div class="slide-5-body">
+          <div class="feature-maroon-banner">
+            <h3 class="display" style="font-size: 2.2rem; font-weight: 800; line-height: 1.1;">
+              FIND. MATCH. ALERT.
+            </h3>
+            <p style="font-size: 1.1rem; color: var(--cream); margin-top: 10px;">
+              Compatible donors within 15 km, in seconds
+            </p>
+          </div>
+
+          <div>
+            <div class="feature-category">
+              <h4 class="display">FOR DONORS & PATIENTS</h4>
+              <ul>
+                <li>• Leaflet map with radius circles</li>
+                <li>• Donoro 90-day cooldown ring</li>
+                <li>• 5-point medical pre-screening</li>
+                <li>• Printable Lifesaver certificate</li>
+              </ul>
+            </div>
+
+            <div class="feature-category">
+              <h4 class="display">FOR ADMINISTRATORS</h4>
+              <ul>
+                <li>• Live KPIs and session monitoring</li>
+                <li>• Donor verification and roles</li>
+                <li>• Blood bank inventory (4 hospitals)</li>
+                <li>• One-click 15 km dispatch</li>
+              </ul>
+            </div>
+
+            <div class="feature-category">
+              <h4 class="display">MULTI-CHANNEL ALERTS</h4>
+              <ul>
+                <li>• SMS alert payloads</li>
+                <li>• WhatsApp 1-click deep links</li>
+                <li>• HTML emails with Accept & Call</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="clovers" style="color: var(--maroon); position: absolute; bottom: 28px; left: 60px;">♣ ♣ ♣</div>
+      </div>
+      <div class="page-pill">Page 5 / 6</div>
+    </div>
+
+    <!-- ==================== SLIDE 6: CONCLUSION ==================== -->
+    <div class="slide" id="slide-6">
+      <div class="slide-6-container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2 class="display" style="font-size: 2.4rem; font-weight: 800;">CONCLUSION</h2>
+          <div class="clovers" style="color: var(--white);">♣ ♣ ♣</div>
+        </div>
+
+        <div class="conclusion-grid">
+          <!-- Col 1 -->
+          <div class="conclusion-col">
+            <div class="conclusion-white-card">
+              <div class="display" style="font-size: 1.85rem; font-weight: 800;">FAST</div>
+              <div style="font-size: 1rem; font-weight: 600; margin-top: 2px;">response</div>
+            </div>
+            <div class="conclusion-text">
+              <strong style="font-size: 0.9rem; text-transform: uppercase; display: block; margin-bottom: 2px;">FASTER RESPONSE</strong>
+              Automated donor search and dispatch shorten the time to reach compatible donors.
+            </div>
+          </div>
+
+          <!-- Col 2 -->
+          <div class="conclusion-col" style="transform: translateY(-20px);">
+            <div class="conclusion-white-card">
+              <div class="display" style="font-size: 1.85rem; font-weight: 800;">MULTI</div>
+              <div style="font-size: 1rem; font-weight: 600; margin-top: 2px;">channel</div>
+            </div>
+            <div class="conclusion-text">
+              <strong style="font-size: 0.9rem; text-transform: uppercase; display: block; margin-bottom: 2px;">MULTI-CHANNEL</strong>
+              SMS, WhatsApp links and HTML emails go out together, so donors are reached quickly.
+            </div>
+          </div>
+
+          <!-- Col 3 -->
+          <div class="conclusion-col" style="transform: translateY(10px);">
+            <div class="conclusion-white-card">
+              <div class="display" style="font-size: 1.85rem; font-weight: 800;">SAFE</div>
+              <div style="font-size: 1rem; font-weight: 600; margin-top: 2px;">matching</div>
+            </div>
+            <div class="conclusion-text">
+              <strong style="font-size: 0.9rem; text-transform: uppercase; display: block; margin-bottom: 2px;">SAFE MATCHING</strong>
+              ABO/Rh matching, pre-screening and the 90-day cooldown keep donation safe.
+            </div>
+          </div>
+        </div>
+
+        <div style="font-style: italic; font-size: 1.05rem; color: var(--cream);">
+          Every second counts. LifeLink connects donors to lives.
+        </div>
+      </div>
+      <div class="page-pill">Page 6 / 6</div>
+    </div>
+
+  </div>
+
+  <!-- NAVIGATION CONTROLS -->
+  <div class="controls-bar">
+    <button class="ctrl-btn" onclick="prevSlide()">&larr; Previous</button>
+    <span class="slide-counter" id="slide-num-text">Slide 1 of 6</span>
+    <button class="ctrl-btn" onclick="nextSlide()">Next &rarr;</button>
+    <button class="ctrl-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    <button class="ctrl-btn" onclick="window.print()" style="background: var(--maroon); border-color: var(--maroon);">🖨️ Print / Save PDF</button>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 6;
+
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > totalSlides) n = totalSlides;
+      currentSlide = n;
+
+      document.querySelectorAll('.slide').forEach((s, idx) => {
+        s.classList.toggle('active', idx + 1 === currentSlide);
+      });
+
+      document.getElementById('slide-num-text').innerText = `Slide ${currentSlide} of ${totalSlides}`;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) showSlide(currentSlide - 1);
+    }
+
+    function toggleFullscreen() {
+      const el = document.getElementById('presentation-deck');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Keyboard navigation (Arrow keys & Space)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>
