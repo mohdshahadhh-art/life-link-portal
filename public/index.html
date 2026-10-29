@@ -660,6 +660,185 @@
       color: white;
       border-color: var(--primary);
     }
+
+    /* Medical Screening Questionnaire */
+    .screening-card {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .screening-q {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .screening-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .screening-options {
+      display: flex;
+      gap: 6px;
+    }
+    .screening-pill-label {
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: white;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .screening-pill-input {
+      display: none;
+    }
+    .screening-pill-input:checked + .screening-pill-label.pill-yes {
+      background: #16a34a;
+      border-color: #15803d;
+      color: white;
+    }
+    .screening-pill-input:checked + .screening-pill-label.pill-no {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: white;
+    }
+
+    /* Blood Bank Inventory Map & Monitor */
+    .bloodbank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .bloodbank-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      position: relative;
+    }
+    .bloodbank-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0284c7, #16a34a);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+    .bloodbank-stock-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.76rem;
+    }
+    .bloodbank-stock-table td {
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stock-badge-low {
+      background: #fee2e2;
+      color: #dc2626;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .stock-badge-good {
+      background: #dcfce7;
+      color: #16a34a;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* Lifesaver Certificate Modal & Print Styling */
+    .certificate-wrap {
+      background: #ffffff;
+      border: 8px double #b91c1c;
+      padding: 28px 24px;
+      position: relative;
+      color: #09090b;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      text-align: center;
+      box-shadow: inset 0 0 20px rgba(185, 28, 28, 0.08);
+    }
+    .cert-seal {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px dashed #b91c1c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      margin: 12px auto;
+      line-height: 1.1;
+    }
+    .cert-signatures {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px dashed #d4d4d8;
+    }
+    .cert-sig-line {
+      width: 130px;
+      border-top: 1px solid #71717a;
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #modal-lifesaver-certificate, #modal-lifesaver-certificate * {
+        visibility: visible !important;
+      }
+      #modal-lifesaver-certificate {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        background: white !important;
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        z-index: 999999 !important;
+      }
+      #modal-lifesaver-certificate .modal-box {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .certificate-wrap {
+        border: 8px double #b91c1c !important;
+        box-shadow: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1372,6 +1551,8 @@
     let currentUser = null;
     let allDonors = [];
     let allRequests = [];
+    let allBloodBanks = [];
+    let currentDispatchRequestId = null;
     let appConfig = {};
     let activeVisualizerGroup = 'O-';
 
@@ -1473,6 +1654,13 @@
         console.warn('Could not fetch app config:', e);
       }
     });
+
+    const SEED_FALLBACK_BLOODBANKS = [
+      { id: 'BB-KVG', name: 'KVG Hospital Central Blood Bank', city: 'Sullia', contact: '+91 94481 12345', lat: 12.5649, lng: 75.3892, inventory: { 'A+': 8, 'A-': 3, 'B+': 12, 'B-': 2, 'AB+': 4, 'AB-': 1, 'O+': 15, 'O-': 2 }, lastUpdated: '2026-10-29T10:00:00Z' },
+      { id: 'BB-WENLOCK', name: 'Wenlock Regional Blood Centre', city: 'Mangalore', contact: '+91 94482 23456', lat: 12.9141, lng: 74.8560, inventory: { 'A+': 20, 'A-': 6, 'B+': 25, 'B-': 5, 'AB+': 10, 'AB-': 3, 'O+': 32, 'O-': 4 }, lastUpdated: '2026-10-29T11:00:00Z' },
+      { id: 'BB-ADARSHA', name: 'Adarsha Hospital Blood Storage', city: 'Puttur', contact: '+91 94483 34567', lat: 12.7667, lng: 75.2000, inventory: { 'A+': 5, 'A-': 1, 'B+': 7, 'B-': 1, 'AB+': 2, 'AB-': 0, 'O+': 9, 'O-': 1 }, lastUpdated: '2026-10-29T09:30:00Z' },
+      { id: 'BB-KMC', name: 'KMC Hospital Blood Bank', city: 'Mangalore', contact: '+91 94484 45678', lat: 12.8700, lng: 74.8800, inventory: { 'A+': 18, 'A-': 4, 'B+': 22, 'B-': 4, 'AB+': 8, 'AB-': 2, 'O+': 28, 'O-': 5 }, lastUpdated: '2026-10-29T12:00:00Z' }
+    ];
 
     const SEED_FALLBACK_DONORS = [
       { id: 'USR-ASHA', email: 'asha@demo.com', name: 'Asha Shetty', role: 'donor', bloodGroup: 'A+', city: 'Sullia', lat: 12.5649, lng: 75.3892, phone: '+91 98451 23456', isAvailable: true, isVerified: true, donationsCount: 3, lastDonationDate: '2026-07-05' },
@@ -2294,6 +2482,296 @@
       container.appendChild(t);
       setTimeout(() => t.remove(), 4000);
     }
+
+    // --- HOSPITAL BLOOD BANK INVENTORY RADAR ---
+    async function loadBloodBanks() {
+      try {
+        const res = await fetch('/api/bloodbanks');
+        if (res.ok) {
+          allBloodBanks = await res.json();
+          renderBloodBanks();
+          updateMapMarkers();
+          showToast('Hospital blood bank stock data updated.');
+        }
+      } catch (e) {
+        console.warn('Could not refresh blood banks:', e);
+      }
+    }
+
+    function renderBloodBanks() {
+      const container = document.getElementById('bloodbanks-grid-container');
+      if (!container) return;
+
+      if (!allBloodBanks || allBloodBanks.length === 0) {
+        container.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem;">No blood bank facilities registered.</div>';
+        return;
+      }
+
+      container.innerHTML = allBloodBanks.map(bb => {
+        const stockEntries = Object.entries(bb.inventory || {});
+        const totalUnits = stockEntries.reduce((sum, [, u]) => sum + (parseInt(u) || 0), 0);
+
+        return `
+          <div class="bloodbank-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+              <div>
+                <h4 class="display" style="font-size:1.05rem; font-weight:700;">${bb.name}</h4>
+                <div class="mono" style="font-size:0.75rem; color:var(--text-muted);">📍 ${bb.city} • Desk: ${bb.contact}</div>
+              </div>
+              <span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:800;">${totalUnits} Units</span>
+            </div>
+
+            <table class="bloodbank-stock-table mono">
+              <tbody>
+                <tr>
+                  <td>A+: <span class="${(bb.inventory['A+'] || 0) < 5 ? 'stock-badge-low' : 'stock-badge-good'}">${bb.inventory['A+'] || 0}</span></td>
+                  <td>A-: <span class="${(bb.inventory['A-'] || 0) < 3 ? 'stock-badge-low' : 'stock-badge-good'}">${bb.inventory['A-'] || 0}</span></td>
+                  <td>B+: <span class="${(bb.inventory['B+'] || 0) < 5 ? 'stock-badge-low' : 'stock-badge-good'}">${bb.inventory['B+'] || 0}</span></td>
+                  <td>B-: <span class="${(bb.inventory['B-'] || 0) < 3 ? 'stock-badge-low' : 'stock-badge-good'}">${bb.inventory['B-'] || 0}</span></td>
+                </tr>
+                <tr>
+                  <td>AB+: <span class="${(bb.inventory['AB+'] || 0) < 4 ? 'stock-badge-low' : 'stock-badge-good'}">${bb.inventory['AB+'] || 0}</span></td>
+                  <td>AB-: <span class="${(bb.inventory['AB-'] || 0) < 2 ? 'stock-badge-low' : 'stock-badge-good'}">${bb.inventory['AB-'] || 0}</span></td>
+                  <td>O+: <span class="${(bb.inventory['O+'] || 0) < 6 ? 'stock-badge-low' : 'stock-badge-good'}">${bb.inventory['O+'] || 0}</span></td>
+                  <td>O-: <span class="${(bb.inventory['O-'] || 0) < 3 ? 'stock-badge-low' : 'stock-badge-good'}">${bb.inventory['O-'] || 0}</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; border-top:1px solid var(--border); padding-top:10px;">
+              <span class="mono" style="font-size:0.7rem; color:var(--text-dim);">Live Storage Stock</span>
+              <a href="tel:${bb.contact}" class="btn btn-outline btn-sm">📞 Call Desk</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- MEDICAL PRE-SCREENING QUESTIONNAIRE ---
+    function openScreeningModal() {
+      if (!currentUser) {
+        showToast('Please log in or register before completing medical screening.');
+        openModal('modal-login');
+        return;
+      }
+
+      if (currentUser.medicalScreening) {
+        const ms = currentUser.medicalScreening;
+        if (document.getElementById(ms.ageOk ? 'q1-yes' : 'q1-no')) document.getElementById(ms.ageOk ? 'q1-yes' : 'q1-no').checked = true;
+        if (document.getElementById(ms.weightOk ? 'q2-yes' : 'q2-no')) document.getElementById(ms.weightOk ? 'q2-yes' : 'q2-no').checked = true;
+        if (document.getElementById(ms.wellnessOk ? 'q3-yes' : 'q3-no')) document.getElementById(ms.wellnessOk ? 'q3-yes' : 'q3-no').checked = true;
+        if (document.getElementById(ms.noTattoos6m ? 'q4-yes' : 'q4-no')) document.getElementById(ms.noTattoos6m ? 'q4-yes' : 'q4-no').checked = true;
+        if (document.getElementById(ms.noRecentSurgery ? 'q5-yes' : 'q5-no')) document.getElementById(ms.noRecentSurgery ? 'q5-yes' : 'q5-no').checked = true;
+      }
+      evalScreeningLive();
+      openModal('modal-medical-screening');
+    }
+
+    function evalScreeningLive() {
+      const q1 = document.getElementById('q1-yes') ? document.getElementById('q1-yes').checked : true;
+      const q2 = document.getElementById('q2-yes') ? document.getElementById('q2-yes').checked : true;
+      const q3 = document.getElementById('q3-yes') ? document.getElementById('q3-yes').checked : true;
+      const q4 = document.getElementById('q4-yes') ? document.getElementById('q4-yes').checked : true;
+      const q5 = document.getElementById('q5-yes') ? document.getElementById('q5-yes').checked : true;
+
+      const passed = q1 && q2 && q3 && q4 && q5;
+      const box = document.getElementById('screening-evaluation-box');
+      if (!box) return;
+
+      if (passed) {
+        box.style.background = '#dcfce7';
+        box.style.borderColor = '#86efac';
+        box.style.color = '#166534';
+        box.innerHTML = '✅ All 5 clinical parameters met. You are certified eligible for voluntary donation & emergency dispatch.';
+      } else {
+        box.style.background = '#fef2f2';
+        box.style.borderColor = '#fca5a5';
+        box.style.color = '#991b1b';
+        box.innerHTML = '⚠️ Deferral Notice: Standard blood safety rules require donors to meet all 5 conditions. You can update this checklist anytime your health status changes.';
+      }
+    }
+
+    async function handleScreeningSubmit(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const ageOk = document.getElementById('q1-yes').checked;
+      const weightOk = document.getElementById('q2-yes').checked;
+      const wellnessOk = document.getElementById('q3-yes').checked;
+      const noTattoos6m = document.getElementById('q4-yes').checked;
+      const noRecentSurgery = document.getElementById('q5-yes').checked;
+
+      try {
+        const res = await fetch(`/api/donors/${currentUser.id}/screening`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ageOk, weightOk, wellnessOk, noTattoos6m, noRecentSurgery })
+        });
+        const data = await res.json();
+        currentUser = data.user;
+        localStorage.setItem('lifelink_customer_session', JSON.stringify(currentUser));
+        closeModal('modal-medical-screening');
+        renderProfileSec();
+        if (data.medicalScreening && data.medicalScreening.cleared) {
+          showToast('✅ Medical clearance certified! You are eligible for emergency dispatch.');
+        } else {
+          showToast('Medical checklist saved with temporary deferral.');
+        }
+      } catch (err) {
+        alert('Could not save screening: ' + err.message);
+      }
+    }
+
+    // --- LIFESAVER BADGE CERTIFICATE GENERATOR ---
+    async function viewDonationCertificate(donationIndex) {
+      if (!currentUser) {
+        showToast('Please log in to view official certificate.');
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/donors/${currentUser.id}/certificate/${donationIndex || 0}`);
+        if (!res.ok) throw new Error('Certificate not found');
+        const cert = await res.json();
+
+        document.getElementById('cert-donor-name').innerText = cert.donorName || currentUser.name;
+        document.getElementById('cert-blood-group').innerText = cert.bloodGroup || currentUser.bloodGroup;
+        document.getElementById('cert-hospital').innerText = cert.hospital || 'General Hospital';
+        document.getElementById('cert-date').innerText = cert.date || 'Today';
+        document.getElementById('cert-serial-no').innerText = cert.serialNumber || 'LL-CERT-VERIFIED';
+
+        openModal('modal-lifesaver-certificate');
+      } catch (err) {
+        // Fallback certificate generation
+        const hist = (currentUser.donationHistory && currentUser.donationHistory[donationIndex || 0]) || {};
+        document.getElementById('cert-donor-name').innerText = currentUser.name;
+        document.getElementById('cert-blood-group').innerText = currentUser.bloodGroup;
+        document.getElementById('cert-hospital').innerText = hist.hospital || 'General Hospital';
+        document.getElementById('cert-date').innerText = hist.date || new Date().toISOString().split('T')[0];
+        document.getElementById('cert-serial-no').innerText = `LL-CERT-${(currentUser.bloodGroup||'GEN').replace(/[^a-zA-Z0-9]/g,'')}-${currentUser.name.toUpperCase().slice(0,4)}-${Date.now().toString().slice(-6)}`;
+        openModal('modal-lifesaver-certificate');
+      }
+    }
+
+    // --- 15KM MULTI-CHANNEL EMERGENCY DISPATCH RADAR ---
+    function openDispatchRadarModal(requestId) {
+      currentDispatchRequestId = requestId;
+      const req = allRequests.find(r => r.id === requestId);
+      if (!req) return;
+
+      document.getElementById('dispatch-modal-hospital').innerText = req.hospital;
+      document.getElementById('dispatch-modal-sub').innerText = `📍 ${req.city} • Needed: ${req.units} Units (${req.urgency})`;
+      document.getElementById('dispatch-modal-group').innerText = req.bloodGroup;
+
+      // Find compatible donors within 15km
+      const reqLat = req.lat || 12.5649;
+      const reqLng = req.lng || 75.3892;
+
+      const compatibleWithin15km = allDonors.filter(donor => {
+        const canGive = (DONOR_GIVES_TO[donor.bloodGroup] || []).includes(req.bloodGroup);
+        if (!canGive) return false;
+        const dLat = donor.lat || (reqLat + (Math.random() - 0.5) * 0.1);
+        const dLng = donor.lng || (reqLng + (Math.random() - 0.5) * 0.1);
+        const dist = getDistanceKm(reqLat, reqLng, dLat, dLng);
+        donor._tempDist = dist;
+        return dist <= 15.0;
+      });
+
+      document.getElementById('dispatch-matched-count').innerText = `${compatibleWithin15km.length} Donors Matched`;
+
+      const listContainer = document.getElementById('dispatch-matched-list');
+      if (compatibleWithin15km.length === 0) {
+        listContainer.innerHTML = '<span style="font-size:0.78rem; color:var(--text-muted);">No donors registered within 15km for this blood type.</span>';
+      } else {
+        compatibleWithin15km.sort((a,b) => a._tempDist - b._tempDist);
+        listContainer.innerHTML = compatibleWithin15km.map(d => `
+          <div style="display:flex; justify-content:space-between; align-items:center; background:white; padding:6px 10px; border-radius:4px; font-size:0.8rem; border:1px solid var(--border);">
+            <div>
+              <strong>${d.name}</strong> <span class="mono" style="color:var(--primary); font-weight:800;">${d.bloodGroup}</span>
+              <div style="font-size:0.7rem; color:var(--text-muted);">${d.city} • ${d.phone}</div>
+            </div>
+            <span class="mono" style="background:#fee2e2; color:#dc2626; font-size:0.72rem; padding:2px 6px; border-radius:3px; font-weight:700;">${d._tempDist} km</span>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('dispatch-result-box').style.display = 'none';
+      document.getElementById('btn-execute-dispatch').style.display = 'block';
+
+      openModal('modal-dispatch-radar');
+    }
+
+    async function executeMultiChannelDispatch() {
+      if (!currentDispatchRequestId) return;
+
+      const sendSms = document.getElementById('dispatch-chan-sms').checked;
+      const sendWa = document.getElementById('dispatch-chan-wa').checked;
+      const sendEmail = document.getElementById('dispatch-chan-email').checked;
+
+      const channels = [];
+      if (sendSms) channels.push('sms');
+      if (sendWa) channels.push('whatsapp');
+      if (sendEmail) channels.push('email');
+
+      if (channels.length === 0) {
+        alert('Please select at least one dispatch channel (SMS, WhatsApp, or Email).');
+        return;
+      }
+
+      const btn = document.getElementById('btn-execute-dispatch');
+      btn.innerText = '⚡ Transmitting multi-channel alerts...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`/api/requests/${currentDispatchRequestId}/dispatch`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ channels })
+        });
+        const result = await res.json();
+
+        btn.style.display = 'none';
+        btn.disabled = false;
+        btn.innerText = '🚨 Transmit Emergency Dispatch to All 15km Donors';
+
+        const resultBox = document.getElementById('dispatch-result-box');
+        resultBox.style.display = 'block';
+
+        const statsEl = document.getElementById('dispatch-result-stats');
+        let emailInfo = `📧 ${result.channels.email.count} Emails Transmitted`;
+        if (result.channels.email.previewUrls && result.channels.email.previewUrls.length > 0) {
+          emailInfo += ` (<a href="${result.channels.email.previewUrls[0]}" target="_blank" style="color:#0284c7; text-decoration:underline;">View Ethereal Preview ↗</a>)`;
+        }
+
+        statsEl.innerHTML = `
+          Radius: <strong>${result.radiusKm} km</strong> | Donors Contacted: <strong>${result.matchedDonorsCount}</strong><br>
+          📱 ${result.channels.sms.count} SMS Payloads Delivered | ${emailInfo}
+        `;
+
+        // 1-Click WhatsApp buttons
+        const waContainer = document.getElementById('dispatch-whatsapp-links-container');
+        if (result.channels.whatsapp.count > 0) {
+          waContainer.innerHTML = `
+            <span style="font-size:0.75rem; font-weight:700; color:#166534; display:block; margin-top:6px;">📲 Direct 1-Click WhatsApp Launchers:</span>
+            ${result.channels.whatsapp.dispatched.map(item => `
+              <a href="${item.url}" target="_blank" class="btn btn-sm" style="background:#22c55e; color:white; text-decoration:none; justify-content:space-between; padding:6px 10px; font-size:0.78rem;">
+                <span>💬 Send WhatsApp to <strong>${item.name}</strong> (${item.phone})</span>
+                <span class="mono">Open WhatsApp ↗</span>
+              </a>
+            `).join('')}
+          `;
+        } else {
+          waContainer.innerHTML = '';
+        }
+
+        showToast('Multi-channel emergency broadcast dispatched to 15km donors!');
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerText = '🚨 Transmit Emergency Dispatch to All 15km Donors';
+        alert('Dispatch error: ' + err.message);
+      }
+    }
+
   </script>
 </body>
 </html>

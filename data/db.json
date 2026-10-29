@@ -10,7 +10,7 @@
     {
       "id": "USR-ADMIN",
       "email": "admin@lifelink.com",
-      "password": "admin123",
+      "password": "$2b$10$.uyRfYJPdTCPotCkbXG8ZOfyxL3sGbRchX3ASPQFa2QAmfHF0Uthe",
       "name": "LifeLink Administrator",
       "role": "admin",
       "bloodGroup": "O+",
@@ -33,12 +33,23 @@
       ],
       "lastLoginAt": "2026-10-29T09:46:38.453Z",
       "loginCount": 16,
-      "lastLoginProvider": "email"
+      "lastLoginProvider": "email",
+      "medicalScreening": {
+        "passed": true,
+        "screenedAt": "2026-10-24T00:00:00.000Z",
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      }
     },
     {
       "id": "USR-ASHA",
       "email": "asha@demo.com",
-      "password": "x",
+      "password": "$2b$10$WI92owBpCkmxTMymU297hOObpXkApTVwjcAKNy11wC7Qwb1Gq7gyu",
       "name": "Asha Shetty",
       "role": "donor",
       "bloodGroup": "A+",
@@ -69,14 +80,25 @@
           "livesHelped": 3
         }
       ],
-      "lastLoginAt": "2026-10-29T05:45:14.551Z",
-      "loginCount": 10,
-      "lastLoginProvider": "email"
+      "lastLoginAt": "2026-10-29T16:48:48.824Z",
+      "loginCount": 12,
+      "lastLoginProvider": "email",
+      "medicalScreening": {
+        "passed": false,
+        "screenedAt": "2026-10-29T16:48:48.842Z",
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      }
     },
     {
       "id": "USR-RAVI",
       "email": "ravi@demo.com",
-      "password": "x",
+      "password": "$2b$10$WI92owBpCkmxTMymU297hOObpXkApTVwjcAKNy11wC7Qwb1Gq7gyu",
       "name": "Ravi Kumar",
       "role": "donor",
       "bloodGroup": "O-",
@@ -109,12 +131,23 @@
       ],
       "lastLoginAt": "2026-10-29T03:18:57.258Z",
       "loginCount": 7,
-      "lastLoginProvider": "email"
+      "lastLoginProvider": "email",
+      "medicalScreening": {
+        "passed": true,
+        "screenedAt": "2026-10-24T00:00:00.000Z",
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      }
     },
     {
       "id": "USR-MEERA",
       "email": "meera@demo.com",
-      "password": "x",
+      "password": "$2b$10$WI92owBpCkmxTMymU297hOObpXkApTVwjcAKNy11wC7Qwb1Gq7gyu",
       "name": "Meera Nayak",
       "role": "donor",
       "bloodGroup": "B+",
@@ -137,12 +170,23 @@
       ],
       "lastLoginAt": "2026-10-28T16:38:57.258Z",
       "loginCount": 4,
-      "lastLoginProvider": "email"
+      "lastLoginProvider": "email",
+      "medicalScreening": {
+        "passed": false,
+        "screenedAt": null,
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      }
     },
     {
       "id": "USR-PRADEEP",
       "email": "pradeep@demo.com",
-      "password": "x",
+      "password": "$2b$10$WI92owBpCkmxTMymU297hOObpXkApTVwjcAKNy11wC7Qwb1Gq7gyu",
       "name": "Pradeep Hegde",
       "role": "donor",
       "bloodGroup": "A-",
@@ -165,12 +209,23 @@
       ],
       "lastLoginAt": "2026-10-27T06:58:57.258Z",
       "loginCount": 2,
-      "lastLoginProvider": "email"
+      "lastLoginProvider": "email",
+      "medicalScreening": {
+        "passed": true,
+        "screenedAt": "2026-10-24T00:00:00.000Z",
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      }
     },
     {
       "id": "USR-KAVYA",
       "email": "kavya@demo.com",
-      "password": "x",
+      "password": "$2b$10$WI92owBpCkmxTMymU297hOObpXkApTVwjcAKNy11wC7Qwb1Gq7gyu",
       "name": "Kavya Rai",
       "role": "donor",
       "bloodGroup": "O+",
@@ -193,12 +248,23 @@
       ],
       "lastLoginAt": "2026-10-29T00:18:57.258Z",
       "loginCount": 5,
-      "lastLoginProvider": "email"
+      "lastLoginProvider": "email",
+      "medicalScreening": {
+        "passed": true,
+        "screenedAt": "2026-10-24T00:00:00.000Z",
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      }
     },
     {
       "id": "USR-IMRAN",
       "email": "imran@demo.com",
-      "password": "x",
+      "password": "$2b$10$WI92owBpCkmxTMymU297hOObpXkApTVwjcAKNy11wC7Qwb1Gq7gyu",
       "name": "Imran Khan",
       "role": "donor",
       "bloodGroup": "AB+",
@@ -226,7 +292,18 @@
       ],
       "lastLoginAt": "2026-10-26T19:18:57.258Z",
       "loginCount": 3,
-      "lastLoginProvider": "email"
+      "lastLoginProvider": "email",
+      "medicalScreening": {
+        "passed": true,
+        "screenedAt": "2026-10-24T00:00:00.000Z",
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      }
     },
     {
       "id": "USR-7297",
@@ -245,7 +322,18 @@
       "donationHistory": [],
       "lastLoginAt": "2026-10-28T05:38:57.258Z",
       "loginCount": 2,
-      "lastLoginProvider": "google"
+      "lastLoginProvider": "google",
+      "medicalScreening": {
+        "passed": false,
+        "screenedAt": null,
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      }
     },
     {
       "id": "USR-2916",
@@ -264,7 +352,18 @@
       "donationHistory": [],
       "lastLoginAt": "2026-10-27T18:38:57.258Z",
       "loginCount": 3,
-      "lastLoginProvider": "google"
+      "lastLoginProvider": "google",
+      "medicalScreening": {
+        "passed": false,
+        "screenedAt": null,
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      }
     },
     {
       "id": "USR-3148",
@@ -281,9 +380,20 @@
       "donationsCount": 0,
       "authProvider": "google",
       "donationHistory": [],
-      "lastLoginAt": "2026-10-29T10:02:14.920Z",
-      "loginCount": 9,
-      "lastLoginProvider": "google"
+      "lastLoginAt": "2026-10-29T10:27:33.126Z",
+      "loginCount": 10,
+      "lastLoginProvider": "google",
+      "medicalScreening": {
+        "passed": false,
+        "screenedAt": null,
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      }
     }
   ],
   "requests": [
@@ -337,6 +447,60 @@
     }
   ],
   "activityLogs": [
+    {
+      "id": "LOG-1793292541289",
+      "timestamp": "2026-10-29T16:49:01.289Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 5 donors within 15km via SMS, WhatsApp & Email for KVG Medical College Hospital"
+    },
+    {
+      "id": "LOG-1793292528844",
+      "timestamp": "2026-10-29T16:48:48.844Z",
+      "action": "Medical Pre-Screening",
+      "details": "Asha Shetty completed pre-screening: FLAGGED"
+    },
+    {
+      "id": "LOG-1793292528828",
+      "timestamp": "2026-10-29T16:48:48.828Z",
+      "action": "Donor Login",
+      "details": "Asha Shetty (A+, Sullia) logged in via Email/Password"
+    },
+    {
+      "id": "LOG-1793292472330",
+      "timestamp": "2026-10-29T16:47:52.330Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 5 donors within 15km via SMS, WhatsApp & Email for KVG Medical College Hospital"
+    },
+    {
+      "id": "LOG-1793292433608",
+      "timestamp": "2026-10-29T16:47:13.608Z",
+      "action": "Medical Pre-Screening",
+      "details": "Asha Shetty completed pre-screening: FLAGGED"
+    },
+    {
+      "id": "LOG-1793292433585",
+      "timestamp": "2026-10-29T16:47:13.585Z",
+      "action": "Donor Login",
+      "details": "Asha Shetty (A+, Sullia) logged in via Email/Password"
+    },
+    {
+      "id": "LOG-1793292188928",
+      "timestamp": "2026-10-29T16:43:08.928Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 5 donors within 15km via SMS, WhatsApp & Email for KVG Medical College Hospital"
+    },
+    {
+      "id": "LOG-1793292149217",
+      "timestamp": "2026-10-29T16:42:29.217Z",
+      "action": "Medical Pre-Screening",
+      "details": "Asha Shetty completed pre-screening: FLAGGED"
+    },
+    {
+      "id": "LOG-1793269653129",
+      "timestamp": "2026-10-29T10:27:33.129Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
     {
       "id": "LOG-1793268134922",
       "timestamp": "2026-10-29T10:02:14.922Z",
@@ -420,6 +584,88 @@
       "timestamp": "2026-10-28T19:38:57.258Z",
       "action": "Donor Verification",
       "details": "Asha Shetty verification approved by Administrator"
+    }
+  ],
+  "bloodBanks": [
+    {
+      "id": "BB-KVG",
+      "name": "KVG Medical College Hospital Blood Bank",
+      "city": "Sullia",
+      "lat": 12.5649,
+      "lng": 75.3892,
+      "phone": "+91 8257 230444",
+      "address": "Kurunjibhag, Sullia, Karnataka 574327",
+      "inventory": {
+        "O+": 12,
+        "O-": 2,
+        "A+": 8,
+        "A-": 1,
+        "B+": 14,
+        "B-": 3,
+        "AB+": 5,
+        "AB-": 0
+      },
+      "lastUpdated": "2026-10-29T15:37:35.038Z"
+    },
+    {
+      "id": "BB-WENLOCK",
+      "name": "Wenlock District Central Blood Center",
+      "city": "Mangalore",
+      "lat": 12.87,
+      "lng": 74.845,
+      "phone": "+91 824 2444533",
+      "address": "Hampankatta, Mangalore, Karnataka 575001",
+      "inventory": {
+        "O+": 28,
+        "O-": 4,
+        "A+": 19,
+        "A-": 2,
+        "B+": 22,
+        "B-": 5,
+        "AB+": 9,
+        "AB-": 1
+      },
+      "lastUpdated": "2026-10-29T15:37:35.039Z"
+    },
+    {
+      "id": "BB-ADARSHA",
+      "name": "Adarsha Blood Storage Center",
+      "city": "Puttur",
+      "lat": 12.7667,
+      "lng": 75.2,
+      "phone": "+91 8251 230788",
+      "address": "Main Road, Puttur, Karnataka 574201",
+      "inventory": {
+        "O+": 6,
+        "O-": 1,
+        "A+": 4,
+        "A-": 0,
+        "B+": 7,
+        "B-": 2,
+        "AB+": 2,
+        "AB-": 0
+      },
+      "lastUpdated": "2026-10-29T15:37:35.039Z"
+    },
+    {
+      "id": "BB-KMC",
+      "name": "KMC Hospital Blood Center",
+      "city": "Mangalore",
+      "lat": 12.88,
+      "lng": 74.85,
+      "phone": "+91 824 2445858",
+      "address": "Ambedkar Circle, Mangalore, Karnataka 575001",
+      "inventory": {
+        "O+": 35,
+        "O-": 6,
+        "A+": 24,
+        "A-": 3,
+        "B+": 30,
+        "B-": 6,
+        "AB+": 12,
+        "AB-": 2
+      },
+      "lastUpdated": "2026-10-29T15:37:35.039Z"
     }
   ]
 }
