@@ -18,6 +18,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Fallback to root for index.html if public is not used directly
 app.use(express.static(__dirname));
 
+// Direct Download Endpoint for PowerPoint Presentation
+app.get('/download-ppt', (req, res) => {
+  const pptFile = path.join(__dirname, 'LifeLink_Presentation.pptx');
+  res.download(pptFile, 'LifeLink_Presentation.pptx');
+});
+
 // Email Transporter (Configured SMTP or Ethereal test transporter)
 let mailTransporter = null;
 async function getMailTransporter() {

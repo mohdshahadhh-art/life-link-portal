@@ -158,7 +158,7 @@
       "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Meera",
       "isAvailable": true,
       "lastDonationDate": "2026-10-01",
-      "isVerified": false,
+      "isVerified": true,
       "donationsCount": 1,
       "authProvider": "local",
       "donationHistory": [
@@ -374,14 +374,14 @@
       "bloodGroup": "A+",
       "city": "Sullia",
       "phone": "6360653869",
-      "isAvailable": false,
+      "isAvailable": true,
       "lastDonationDate": null,
       "isVerified": false,
       "donationsCount": 0,
       "authProvider": "google",
       "donationHistory": [],
-      "lastLoginAt": "2026-10-29T10:27:33.126Z",
-      "loginCount": 10,
+      "lastLoginAt": "2026-10-29T17:35:18.346Z",
+      "loginCount": 11,
       "lastLoginProvider": "google",
       "medicalScreening": {
         "passed": false,
@@ -394,59 +394,149 @@
           "noRecentSurgery": true
         }
       }
-    }
-  ],
-  "requests": [
-    {
-      "id": "REQ-101",
-      "bloodGroup": "A+",
-      "units": 2,
-      "hospital": "KVG Medical College Hospital",
-      "city": "Sullia",
-      "lat": 12.5649,
-      "lng": 75.3892,
-      "urgency": "Critical",
-      "dateNeeded": "2026-10-29",
-      "contactName": "Dr. Praveen / Emergency Desk",
-      "contactPhone": "+91 82572 49100",
-      "postedBy": "admin@lifelink.com",
-      "status": "Open",
-      "timestamp": "2026-10-29T08:35:00.000Z"
     },
     {
-      "id": "REQ-102",
-      "bloodGroup": "O-",
-      "units": 1,
-      "hospital": "Government District Wenlock Hospital",
-      "city": "Mangalore",
-      "lat": 12.87,
-      "lng": 74.88,
-      "urgency": "Within 24 hours",
-      "dateNeeded": "2026-10-30",
-      "contactName": "Sister Mary (Blood Bank)",
-      "contactPhone": "+91 82424 23333",
-      "postedBy": "asha@demo.com",
-      "status": "Open",
-      "timestamp": "2026-10-29T06:00:00.000Z"
-    },
-    {
-      "id": "REQ-103",
+      "id": "USR-8076",
+      "name": "shahd",
+      "email": "fgg266309@gmail.com",
+      "password": "$2b$10$iQfaQiWubGt01OWrLDWYHO9cBLQ84CO./gsLzWbk6UDwD9A6ILn2q",
       "bloodGroup": "B+",
-      "units": 3,
-      "hospital": "Manipal Hospital, HAL",
-      "city": "Bangalore",
-      "lat": 12.9716,
-      "lng": 77.5946,
-      "urgency": "Planned",
-      "dateNeeded": "2026-11-02",
-      "contactName": "Suresh Rao (Patient Attendant)",
-      "contactPhone": "+91 99001 22334",
-      "postedBy": "imran@demo.com",
-      "status": "Open",
-      "timestamp": "2026-10-28T15:00:00.000Z"
+      "city": "puttur",
+      "phone": "+916360653869",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=shahd",
+      "role": "donor",
+      "isAvailable": true,
+      "lastDonationDate": null,
+      "isVerified": false,
+      "donationsCount": 0,
+      "authProvider": "local",
+      "lastLoginProvider": "email",
+      "lastLoginAt": "2026-10-29T17:50:45.989Z",
+      "loginCount": 1,
+      "medicalScreening": {
+        "passed": true,
+        "screenedAt": "2026-10-29T17:50:45.989Z",
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      },
+      "donationHistory": []
     }
   ],
+  "requests": [],
   "activityLogs": [
+    {
+      "id": "LOG-1793296405447",
+      "timestamp": "2026-10-29T17:53:25.447Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-103 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793296402641",
+      "timestamp": "2026-10-29T17:53:22.641Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-102 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793296399365",
+      "timestamp": "2026-10-29T17:53:19.365Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-101 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793296396211",
+      "timestamp": "2026-10-29T17:53:16.211Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-572 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793296393262",
+      "timestamp": "2026-10-29T17:53:13.262Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-690 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793296390182",
+      "timestamp": "2026-10-29T17:53:10.182Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-808 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793296387492",
+      "timestamp": "2026-10-29T17:53:07.492Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-211 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793296378954",
+      "timestamp": "2026-10-29T17:52:58.954Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793296359748",
+      "timestamp": "2026-10-29T17:52:39.748Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793296320624",
+      "timestamp": "2026-10-29T17:52:00.624Z",
+      "action": "Emergency Request",
+      "details": "A+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793296306762",
+      "timestamp": "2026-10-29T17:51:46.762Z",
+      "action": "Emergency Request",
+      "details": "A+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793296245994",
+      "timestamp": "2026-10-29T17:50:45.994Z",
+      "action": "Donor Registration",
+      "details": "shahd (B+, puttur) registered (Awaiting verification)"
+    },
+    {
+      "id": "LOG-1793295929096",
+      "timestamp": "2026-10-29T17:45:29.096Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793295893209",
+      "timestamp": "2026-10-29T17:44:53.209Z",
+      "action": "Emergency Request",
+      "details": "A+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793295477312",
+      "timestamp": "2026-10-29T17:37:57.312Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793295452217",
+      "timestamp": "2026-10-29T17:37:32.217Z",
+      "action": "Verification Change",
+      "details": "Meera Nayak verification set to true"
+    },
+    {
+      "id": "LOG-1793295339521",
+      "timestamp": "2026-10-29T17:35:39.521Z",
+      "action": "Emergency Request",
+      "details": "A+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793295318349",
+      "timestamp": "2026-10-29T17:35:18.349Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
     {
       "id": "LOG-1793292541289",
       "timestamp": "2026-10-29T16:49:01.289Z",
