@@ -1,6 +1,6 @@
 {
   "config": {
-    "googleClientId": "",
+    "googleClientId": "784295808699-ktta0omhfg39hb86mfk7ivb7dvuu1but.apps.googleusercontent.com",
     "adminEmails": [
       "admin@lifelink.com"
     ],
@@ -31,8 +31,8 @@
           "livesHelped": 3
         }
       ],
-      "lastLoginAt": "2026-10-29T05:30:57.258Z",
-      "loginCount": 15,
+      "lastLoginAt": "2026-10-29T09:46:38.453Z",
+      "loginCount": 16,
       "lastLoginProvider": "email"
     },
     {
@@ -281,8 +281,8 @@
       "donationsCount": 0,
       "authProvider": "google",
       "donationHistory": [],
-      "lastLoginAt": "2026-10-29T05:16:57.258Z",
-      "loginCount": 6,
+      "lastLoginAt": "2026-10-29T10:02:14.920Z",
+      "loginCount": 9,
       "lastLoginProvider": "google"
     }
   ],
@@ -337,6 +337,36 @@
     }
   ],
   "activityLogs": [
+    {
+      "id": "LOG-1793268134922",
+      "timestamp": "2026-10-29T10:02:14.922Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
+    {
+      "id": "LOG-1793267198456",
+      "timestamp": "2026-10-29T09:46:38.456Z",
+      "action": "Admin Login",
+      "details": "LifeLink Administrator authenticated into Admin Command Station"
+    },
+    {
+      "id": "LOG-1793267049595",
+      "timestamp": "2026-10-29T09:44:09.595Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
+    {
+      "id": "LOG-1793266974820",
+      "timestamp": "2026-10-29T09:42:54.820Z",
+      "action": "Config Updated",
+      "details": "Admin updated Google OAuth configuration & admin email settings"
+    },
+    {
+      "id": "LOG-1793255560658",
+      "timestamp": "2026-10-29T06:32:40.658Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
     {
       "id": "LOG-1793252714552",
       "timestamp": "2026-10-29T05:45:14.552Z",
