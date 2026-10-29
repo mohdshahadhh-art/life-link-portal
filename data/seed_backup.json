@@ -16,7 +16,7 @@
       "bloodGroup": "O+",
       "city": "Mangalore",
       "lat": 12.9141,
-      "lng": 74.8560,
+      "lng": 74.856,
       "phone": "+91 98450 11223",
       "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=admin",
       "isAvailable": true,
@@ -30,7 +30,10 @@
           "hospital": "Government District Hospital, Mangalore",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-29T05:30:57.258Z",
+      "loginCount": 15,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-ASHA",
@@ -65,7 +68,10 @@
           "hospital": "Red Cross Camp, Sullia",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-29T04:43:57.258Z",
+      "loginCount": 9,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-RAVI",
@@ -75,8 +81,8 @@
       "role": "donor",
       "bloodGroup": "O-",
       "city": "Mangalore",
-      "lat": 12.8700,
-      "lng": 74.8800,
+      "lat": 12.87,
+      "lng": 74.88,
       "phone": "+91 98452 34567",
       "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Ravi",
       "isAvailable": true,
@@ -100,7 +106,10 @@
           "hospital": "Red Cross Blood Bank",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-29T03:18:57.258Z",
+      "loginCount": 7,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-MEERA",
@@ -110,8 +119,8 @@
       "role": "donor",
       "bloodGroup": "B+",
       "city": "Sullia",
-      "lat": 12.5520,
-      "lng": 75.3940,
+      "lat": 12.552,
+      "lng": 75.394,
       "phone": "+91 98453 45678",
       "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Meera",
       "isAvailable": true,
@@ -125,7 +134,10 @@
           "hospital": "Primary Health Centre, Sullia",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-28T16:38:57.258Z",
+      "loginCount": 4,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-PRADEEP",
@@ -136,7 +148,7 @@
       "bloodGroup": "A-",
       "city": "Puttur",
       "lat": 12.7667,
-      "lng": 75.2000,
+      "lng": 75.2,
       "phone": "+91 98455 67890",
       "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Pradeep",
       "isAvailable": true,
@@ -150,7 +162,10 @@
           "hospital": "Adarsha Hospital, Puttur",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-27T06:58:57.258Z",
+      "loginCount": 2,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-KAVYA",
@@ -160,8 +175,8 @@
       "role": "donor",
       "bloodGroup": "O+",
       "city": "Sullia",
-      "lat": 12.5700,
-      "lng": 75.3850,
+      "lat": 12.57,
+      "lng": 75.385,
       "phone": "+91 98456 78901",
       "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Kavya",
       "isAvailable": true,
@@ -175,7 +190,10 @@
           "hospital": "KVG Medical College, Sullia",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-29T00:18:57.258Z",
+      "loginCount": 5,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-IMRAN",
@@ -205,7 +223,67 @@
           "hospital": "Manipal Hospital, Bangalore",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-26T19:18:57.258Z",
+      "loginCount": 3,
+      "lastLoginProvider": "email"
+    },
+    {
+      "id": "USR-7297",
+      "email": "volunteer@gmail.com",
+      "name": "Volunteer",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Volunteer",
+      "role": "donor",
+      "bloodGroup": "O+",
+      "city": "Local",
+      "phone": "",
+      "isAvailable": true,
+      "lastDonationDate": null,
+      "isVerified": false,
+      "donationsCount": 0,
+      "authProvider": "google",
+      "donationHistory": [],
+      "lastLoginAt": "2026-10-28T05:38:57.258Z",
+      "loginCount": 2,
+      "lastLoginProvider": "google"
+    },
+    {
+      "id": "USR-2916",
+      "email": "test.doctor@gmail.com",
+      "name": "Dr. Test Doctor",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=doctor",
+      "role": "donor",
+      "bloodGroup": "O+",
+      "city": "Local",
+      "phone": "",
+      "isAvailable": true,
+      "lastDonationDate": null,
+      "isVerified": false,
+      "donationsCount": 0,
+      "authProvider": "google",
+      "donationHistory": [],
+      "lastLoginAt": "2026-10-27T18:38:57.258Z",
+      "loginCount": 3,
+      "lastLoginProvider": "google"
+    },
+    {
+      "id": "USR-3148",
+      "email": "mohdshahadhh@gmail.com",
+      "name": "Mohammed Shahad",
+      "picture": "https://lh3.googleusercontent.com/a/ACg8ocJAiByecPt4okhKakihQi4QDA7doVwsFk1u15kC0ft_0dHzNA=s96-c",
+      "role": "donor",
+      "bloodGroup": "A+",
+      "city": "Sullia",
+      "phone": "6360653869",
+      "isAvailable": false,
+      "lastDonationDate": null,
+      "isVerified": false,
+      "donationsCount": 0,
+      "authProvider": "google",
+      "donationHistory": [],
+      "lastLoginAt": "2026-10-29T05:16:57.258Z",
+      "loginCount": 6,
+      "lastLoginProvider": "google"
     }
   ],
   "requests": [
@@ -231,8 +309,8 @@
       "units": 1,
       "hospital": "Government District Wenlock Hospital",
       "city": "Mangalore",
-      "lat": 12.8700,
-      "lng": 74.8800,
+      "lat": 12.87,
+      "lng": 74.88,
       "urgency": "Within 24 hours",
       "dateNeeded": "2026-10-30",
       "contactName": "Sister Mary (Blood Bank)",
@@ -260,16 +338,52 @@
   ],
   "activityLogs": [
     {
-      "id": "LOG-1",
-      "timestamp": "2026-10-29T08:35:00.000Z",
-      "action": "Direct Emergency Dispatch",
-      "details": "A+ request broadcasted to 2 nearby donors within 15km of Sullia"
+      "id": "LOG-1793251857258",
+      "timestamp": "2026-10-29T05:30:57.258Z",
+      "action": "Admin Login",
+      "details": "LifeLink Administrator authenticated into Command Station"
     },
     {
-      "id": "LOG-2",
-      "timestamp": "2026-10-29T08:00:00.000Z",
+      "id": "LOG-1793251017258",
+      "timestamp": "2026-10-29T05:16:57.258Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) authenticated with Google OAuth 2.0"
+    },
+    {
+      "id": "LOG-1793249037258",
+      "timestamp": "2026-10-29T04:43:57.258Z",
+      "action": "Donor Login",
+      "details": "Asha Shetty (A+, Sullia) logged in via Email/Password"
+    },
+    {
+      "id": "LOG-1793243937258",
+      "timestamp": "2026-10-29T03:18:57.258Z",
+      "action": "Donor Login",
+      "details": "Ravi Kumar (O-, Mangalore) logged in via Email/Password"
+    },
+    {
+      "id": "LOG-1793241537258",
+      "timestamp": "2026-10-29T02:38:57.258Z",
+      "action": "Direct Emergency Dispatch",
+      "details": "Urgent A+ request broadcasted to 2 matching donors near KVG Hospital, Sullia"
+    },
+    {
+      "id": "LOG-1793233137258",
+      "timestamp": "2026-10-29T00:18:57.258Z",
+      "action": "Donor Login",
+      "details": "Kavya Poojary (O+, Sullia) logged in via Email"
+    },
+    {
+      "id": "LOG-1793229537258",
+      "timestamp": "2026-10-28T23:18:57.258Z",
+      "action": "Donation Logged",
+      "details": "Kavya Poojary recorded 1 unit whole blood donation at Sullia Government Hospital"
+    },
+    {
+      "id": "LOG-1793216337258",
+      "timestamp": "2026-10-28T19:38:57.258Z",
       "action": "Donor Verification",
-      "details": "Asha Shetty was verified by Admin"
+      "details": "Asha Shetty verification approved by Administrator"
     }
   ]
 }

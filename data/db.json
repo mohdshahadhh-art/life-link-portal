@@ -30,7 +30,10 @@
           "hospital": "Government District Hospital, Mangalore",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-29T05:30:57.258Z",
+      "loginCount": 15,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-ASHA",
@@ -65,7 +68,10 @@
           "hospital": "Red Cross Camp, Sullia",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-29T05:45:14.551Z",
+      "loginCount": 10,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-RAVI",
@@ -100,7 +106,10 @@
           "hospital": "Red Cross Blood Bank",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-29T03:18:57.258Z",
+      "loginCount": 7,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-MEERA",
@@ -125,7 +134,10 @@
           "hospital": "Primary Health Centre, Sullia",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-28T16:38:57.258Z",
+      "loginCount": 4,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-PRADEEP",
@@ -150,7 +162,10 @@
           "hospital": "Adarsha Hospital, Puttur",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-27T06:58:57.258Z",
+      "loginCount": 2,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-KAVYA",
@@ -175,7 +190,10 @@
           "hospital": "KVG Medical College, Sullia",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-29T00:18:57.258Z",
+      "loginCount": 5,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-IMRAN",
@@ -205,7 +223,10 @@
           "hospital": "Manipal Hospital, Bangalore",
           "livesHelped": 3
         }
-      ]
+      ],
+      "lastLoginAt": "2026-10-26T19:18:57.258Z",
+      "loginCount": 3,
+      "lastLoginProvider": "email"
     },
     {
       "id": "USR-7297",
@@ -221,7 +242,10 @@
       "isVerified": false,
       "donationsCount": 0,
       "authProvider": "google",
-      "donationHistory": []
+      "donationHistory": [],
+      "lastLoginAt": "2026-10-28T05:38:57.258Z",
+      "loginCount": 2,
+      "lastLoginProvider": "google"
     },
     {
       "id": "USR-2916",
@@ -237,7 +261,10 @@
       "isVerified": false,
       "donationsCount": 0,
       "authProvider": "google",
-      "donationHistory": []
+      "donationHistory": [],
+      "lastLoginAt": "2026-10-27T18:38:57.258Z",
+      "loginCount": 3,
+      "lastLoginProvider": "google"
     },
     {
       "id": "USR-3148",
@@ -253,7 +280,10 @@
       "isVerified": false,
       "donationsCount": 0,
       "authProvider": "google",
-      "donationHistory": []
+      "donationHistory": [],
+      "lastLoginAt": "2026-10-29T05:16:57.258Z",
+      "loginCount": 6,
+      "lastLoginProvider": "google"
     }
   ],
   "requests": [
@@ -308,16 +338,58 @@
   ],
   "activityLogs": [
     {
-      "id": "LOG-1",
-      "timestamp": "2026-10-29T08:35:00.000Z",
-      "action": "Direct Emergency Dispatch",
-      "details": "A+ request broadcasted to 2 nearby donors within 15km of Sullia"
+      "id": "LOG-1793252714552",
+      "timestamp": "2026-10-29T05:45:14.552Z",
+      "action": "Donor Login",
+      "details": "Asha Shetty (A+, Sullia) logged in via Email/Password"
     },
     {
-      "id": "LOG-2",
-      "timestamp": "2026-10-29T08:00:00.000Z",
+      "id": "LOG-1793251857258",
+      "timestamp": "2026-10-29T05:30:57.258Z",
+      "action": "Admin Login",
+      "details": "LifeLink Administrator authenticated into Command Station"
+    },
+    {
+      "id": "LOG-1793251017258",
+      "timestamp": "2026-10-29T05:16:57.258Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) authenticated with Google OAuth 2.0"
+    },
+    {
+      "id": "LOG-1793249037258",
+      "timestamp": "2026-10-29T04:43:57.258Z",
+      "action": "Donor Login",
+      "details": "Asha Shetty (A+, Sullia) logged in via Email/Password"
+    },
+    {
+      "id": "LOG-1793243937258",
+      "timestamp": "2026-10-29T03:18:57.258Z",
+      "action": "Donor Login",
+      "details": "Ravi Kumar (O-, Mangalore) logged in via Email/Password"
+    },
+    {
+      "id": "LOG-1793241537258",
+      "timestamp": "2026-10-29T02:38:57.258Z",
+      "action": "Direct Emergency Dispatch",
+      "details": "Urgent A+ request broadcasted to 2 matching donors near KVG Hospital, Sullia"
+    },
+    {
+      "id": "LOG-1793233137258",
+      "timestamp": "2026-10-29T00:18:57.258Z",
+      "action": "Donor Login",
+      "details": "Kavya Poojary (O+, Sullia) logged in via Email"
+    },
+    {
+      "id": "LOG-1793229537258",
+      "timestamp": "2026-10-28T23:18:57.258Z",
+      "action": "Donation Logged",
+      "details": "Kavya Poojary recorded 1 unit whole blood donation at Sullia Government Hospital"
+    },
+    {
+      "id": "LOG-1793216337258",
+      "timestamp": "2026-10-28T19:38:57.258Z",
       "action": "Donor Verification",
-      "details": "Asha Shetty was verified by Admin"
+      "details": "Asha Shetty verification approved by Administrator"
     }
   ]
 }

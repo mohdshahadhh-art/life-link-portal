@@ -176,10 +176,19 @@ app.post('/api/auth/google', async (req, res) => {
       donationHistory: []
     };
     db.users.push(user);
-    logActivity('New Google User', `${name} (${email}) logged in with Google`);
+    logActivity('New Google User', `${name} (${email}) registered with Google OAuth`);
   }
 
+  // Update real login statistics & session timestamp
+  user.lastLoginAt = new Date().toISOString();
+  user.loginCount = (user.loginCount || 0) + 1;
+  user.lastLoginProvider = 'google';
+
   writeDb(db);
+  if (!isNewUser) {
+    logActivity('Google OAuth Login', `${user.name} (${user.email}) logged in with Google`);
+  }
+
   res.json({
     success: true,
     user,
@@ -205,6 +214,18 @@ app.post('/api/auth/login', (req, res) => {
 
   if (user.password && user.password !== password) {
     return res.status(401).json({ error: 'Incorrect password. Please verify and try again.' });
+  }
+
+  // Record real login statistics & session timestamp
+  user.lastLoginAt = new Date().toISOString();
+  user.loginCount = (user.loginCount || 0) + 1;
+  user.lastLoginProvider = 'email';
+  writeDb(db);
+
+  if (user.role === 'admin') {
+    logActivity('Admin Login', `${user.name} authenticated into Admin Command Station`);
+  } else {
+    logActivity('Donor Login', `${user.name} (${user.bloodGroup}, ${user.city}) logged in via Email/Password`);
   }
 
   res.json({ success: true, user });
@@ -234,12 +255,15 @@ app.post('/api/auth/register', (req, res) => {
     isVerified: false,
     donationsCount: 0,
     authProvider: 'local',
+    lastLoginProvider: 'email',
+    lastLoginAt: new Date().toISOString(),
+    loginCount: 1,
     donationHistory: []
   };
 
   db.users.push(newUser);
   writeDb(db);
-  logActivity('Donor Registration', `${name} registered as a donor (Awaiting verification)`);
+  logActivity('Donor Registration', `${name} (${newUser.bloodGroup}, ${newUser.city}) registered (Awaiting verification)`);
 
   res.json({ success: true, user: newUser });
 });
@@ -405,21 +429,47 @@ app.get('/api/admin/stats', (req, res) => {
   const users = db.users || [];
   const requests = db.requests || [];
 
-  const verifiedDonors = users.filter(u => u.isVerified);
-  const pendingVerifications = users.filter(u => !u.isVerified);
+  const donors = users.filter(u => u.role === 'donor');
+  const verifiedDonors = donors.filter(u => u.isVerified);
+  const pendingVerifications = donors.filter(u => !u.isVerified);
   const openRequests = requests.filter(r => r.status === 'Open');
   const fulfilledRequests = requests.filter(r => r.status === 'Fulfilled');
   const totalDonations = users.reduce((sum, u) => sum + (u.donationsCount || 0), 0);
+  const totalUnitsRequested = requests.reduce((sum, r) => sum + (parseInt(r.units) || 1), 0);
+  const totalLogins = users.reduce((sum, u) => sum + (u.loginCount || 0), 0);
+
+  // Recent real user logins sorted by timestamp descending
+  const recentLogins = users
+    .filter(u => u.lastLoginAt)
+    .sort((a, b) => new Date(b.lastLoginAt) - new Date(a.lastLoginAt))
+    .slice(0, 10)
+    .map(u => ({
+      id: u.id,
+      name: u.name,
+      email: u.email,
+      role: u.role,
+      bloodGroup: u.bloodGroup,
+      city: u.city,
+      lastLoginAt: u.lastLoginAt,
+      loginCount: u.loginCount || 1,
+      authProvider: u.authProvider || 'local',
+      picture: u.picture,
+      isVerified: u.isVerified
+    }));
 
   res.json({
-    totalDonors: users.length,
+    totalUsers: users.length,
+    totalDonors: donors.length,
     verifiedDonors: verifiedDonors.length,
     pendingVerifications: pendingVerifications.length,
     activeRequests: openRequests.length,
     fulfilledRequests: fulfilledRequests.length,
+    totalUnitsRequested,
     totalDonations,
     livesSaved: totalDonations * 3,
-    activityLogs: (db.activityLogs || []).slice(0, 10)
+    totalLogins,
+    recentLogins,
+    activityLogs: (db.activityLogs || []).slice(0, 25)
   });
 });
 

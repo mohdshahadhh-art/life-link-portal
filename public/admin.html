@@ -367,6 +367,8 @@
     .badge-verified { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
     .badge-unverified { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
     .badge-admin { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
+    .badge-google { background: rgba(66, 133, 244, 0.15); color: #60a5fa; border: 1px solid rgba(66, 133, 244, 0.35); }
+    .badge-email { background: rgba(161, 161, 170, 0.12); color: #d4d4d8; border: 1px solid rgba(161, 161, 170, 0.3); }
 
     .avatar-sm {
       width: 32px;
@@ -485,18 +487,66 @@
           <div class="kpi-box">
             <div class="kpi-label mono">TOTAL REGISTERED DONORS</div>
             <div class="kpi-value display" id="kpi-total-donors">0</div>
+            <div class="mono" style="font-size: 0.72rem; color: var(--text-dim); margin-top: 4px;">Excludes admin accounts</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label mono">VERIFIED LIFESAVERS</div>
             <div class="kpi-value display" style="color: var(--success);" id="kpi-verified-donors">0</div>
+            <div class="mono" style="font-size: 0.72rem; color: #10b981; margin-top: 4px;">Approved by Administrator</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label mono">PENDING VERIFICATION QUEUE</div>
             <div class="kpi-value display" style="color: var(--warning);" id="kpi-pending-donors">0</div>
+            <div class="mono" style="font-size: 0.72rem; color: #f59e0b; margin-top: 4px;">Requires review</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label mono">ESTIMATED LIVES SAVED (~3X)</div>
+            <div class="kpi-label mono">TOTAL RECORDED LOGINS</div>
+            <div class="kpi-value display" style="color: #60a5fa;" id="kpi-total-logins">0</div>
+            <div class="mono" style="font-size: 0.72rem; color: #93c5fd; margin-top: 4px;">Real tracked sessions</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label mono">OPEN EMERGENCY REQUESTS</div>
+            <div class="kpi-value display" style="color: #f87171;" id="kpi-active-requests">0</div>
+            <div class="mono" style="font-size: 0.72rem; color: var(--text-dim); margin-top: 4px;" id="kpi-units-requested">0 Units Needed</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label mono">ESTIMATED LIVES SAVED</div>
             <div class="kpi-value display" style="color: var(--primary);" id="kpi-lives-saved">0</div>
+            <div class="mono" style="font-size: 0.72rem; color: var(--text-dim); margin-top: 4px;" id="kpi-donations-count">0 Donations Recorded</div>
+          </div>
+        </div>
+
+        <!-- Real Logins & Live Sessions Feed -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="status-pulse-dot"></span>
+                <h3 class="card-title display">Real-Time User Logins & Active Sessions</h3>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
+                Live monitored authentication sessions across Google OAuth and standard credential logins.
+              </p>
+            </div>
+            <button class="btn btn-secondary btn-sm mono" onclick="loadData()">↻ Refresh Stream</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>User / Volunteer</th>
+                  <th>Role</th>
+                  <th>Blood Group</th>
+                  <th>Location</th>
+                  <th>Authentication Provider</th>
+                  <th>Login Frequency</th>
+                  <th>Last Active Session</th>
+                </tr>
+              </thead>
+              <tbody id="recent-logins-table-body">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
           </div>
         </div>
 
@@ -549,6 +599,7 @@
                   <th>Donor Info</th>
                   <th>Group</th>
                   <th>Location (Lat/Lng)</th>
+                  <th>Authentication & Logins</th>
                   <th>Contact</th>
                   <th>Donations</th>
                   <th>Status</th>
@@ -777,11 +828,16 @@
           { id: 'REQ-103', bloodGroup: 'B+', units: 1, hospital: 'Adarsha Hospital', city: 'Puttur', contact: '+91 94483 00003', urgency: 'Critical', status: 'Open', timestamp: '2026-10-24T10:00:00Z' }
         ];
         const stats = {
+          totalUsers: allUsers.length,
           totalDonors: allUsers.filter(u => u.role === 'donor').length,
           verifiedDonors: allUsers.filter(u => u.role === 'donor' && u.isVerified).length,
           pendingVerifications: allUsers.filter(u => u.role === 'donor' && !u.isVerified).length,
-          openRequests: allRequests.filter(r => r.status === 'Open').length,
-          livesSaved: allUsers.reduce((s, u) => s + ((u.donationsCount || 0) * 3), 0)
+          activeRequests: allRequests.filter(r => r.status === 'Open').length,
+          totalUnitsRequested: allRequests.reduce((s, r) => s + (parseInt(r.units) || 1), 0),
+          totalDonations: allUsers.reduce((s, u) => s + (u.donationsCount || 0), 0),
+          livesSaved: allUsers.reduce((s, u) => s + ((u.donationsCount || 0) * 3), 0),
+          totalLogins: allUsers.reduce((s, u) => s + (u.loginCount || 1), 0),
+          recentLogins: allUsers.filter(u => u.lastLoginAt).sort((a,b) => new Date(b.lastLoginAt) - new Date(a.lastLoginAt)).slice(0, 8)
         };
         renderKPIs(stats);
         renderCoverage();
@@ -791,20 +847,107 @@
       }
     }
 
-    function renderKPIs(stats) {
-      document.getElementById('kpi-total-donors').innerText = stats.totalDonors || allUsers.length;
-      document.getElementById('kpi-verified-donors').innerText = stats.verifiedDonors || 0;
-      document.getElementById('kpi-pending-donors').innerText = stats.pendingVerifications || 0;
-      document.getElementById('kpi-lives-saved').innerText = stats.livesSaved || 0;
+    function formatTimeAgo(isoString) {
+      if (!isoString) return 'Never';
+      const diffMs = Date.now() - new Date(isoString).getTime();
+      const diffMins = Math.floor(diffMs / (1000 * 60));
+      if (diffMins < 1) return 'Just now';
+      if (diffMins < 60) return `${diffMins}m ago`;
+      const diffHours = Math.floor(diffMins / 60);
+      if (diffHours < 24) return `${diffHours}h ago`;
+      const diffDays = Math.floor(diffHours / 24);
+      return `${diffDays}d ago`;
+    }
 
-      document.getElementById('tab-count-pending').innerText = stats.pendingVerifications || 0;
+    function renderKPIs(stats) {
+      const donorsCount = stats.totalDonors !== undefined ? stats.totalDonors : allUsers.filter(u => u.role === 'donor').length;
+      const verifiedCount = stats.verifiedDonors !== undefined ? stats.verifiedDonors : allUsers.filter(u => u.role === 'donor' && u.isVerified).length;
+      const pendingCount = stats.pendingVerifications !== undefined ? stats.pendingVerifications : allUsers.filter(u => u.role === 'donor' && !u.isVerified).length;
+      const activeReq = stats.activeRequests !== undefined ? stats.activeRequests : allRequests.filter(r => r.status === 'Open').length;
+      const totalLoginsCount = stats.totalLogins !== undefined ? stats.totalLogins : allUsers.reduce((s, u) => s + (u.loginCount || 1), 0);
+      const lives = stats.livesSaved !== undefined ? stats.livesSaved : (allUsers.reduce((s, u) => s + (u.donationsCount || 0), 0) * 3);
+
+      document.getElementById('kpi-total-donors').innerText = donorsCount;
+      document.getElementById('kpi-verified-donors').innerText = verifiedCount;
+      document.getElementById('kpi-pending-donors').innerText = pendingCount;
+      document.getElementById('kpi-total-logins').innerText = totalLoginsCount;
+      document.getElementById('kpi-active-requests').innerText = activeReq;
+      document.getElementById('kpi-lives-saved').innerText = lives;
+
+      const unitsEl = document.getElementById('kpi-units-requested');
+      if (unitsEl) {
+        const units = stats.totalUnitsRequested !== undefined ? stats.totalUnitsRequested : allRequests.reduce((s, r) => s + (parseInt(r.units) || 1), 0);
+        unitsEl.innerText = `${units} Units Needed`;
+      }
+
+      const donEl = document.getElementById('kpi-donations-count');
+      if (donEl) {
+        const don = stats.totalDonations !== undefined ? stats.totalDonations : allUsers.reduce((s, u) => s + (u.donationsCount || 0), 0);
+        donEl.innerText = `${don} Donations Recorded`;
+      }
+
+      document.getElementById('tab-count-pending').innerText = pendingCount;
       document.getElementById('tab-count-requests').innerText = allRequests.length;
+
+      // Render recent real logins stream
+      renderRecentLoginsTable(stats.recentLogins);
+    }
+
+    function renderRecentLoginsTable(recentLoginsList) {
+      const tbody = document.getElementById('recent-logins-table-body');
+      if (!tbody) return;
+
+      const list = (recentLoginsList && recentLoginsList.length > 0)
+        ? recentLoginsList
+        : allUsers.filter(u => u.lastLoginAt).sort((a,b) => new Date(b.lastLoginAt) - new Date(a.lastLoginAt)).slice(0, 8);
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 20px;">No logins recorded yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(item => {
+        const isGoogle = item.authProvider === 'google';
+        const providerBadge = isGoogle
+          ? `<span class="badge badge-google">
+               <svg style="width: 12px; height: 12px; margin-right: 3px;" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+               Google OAuth
+             </span>`
+          : `<span class="badge badge-email">🔑 Email / Password</span>`;
+
+        const avatar = item.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(item.name)}`;
+        const timeAgo = formatTimeAgo(item.lastLoginAt);
+        const fullTime = item.lastLoginAt ? new Date(item.lastLoginAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+
+        return `
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="${avatar}" class="avatar-sm">
+                <div>
+                  <div style="font-weight: 700;">${item.name}</div>
+                  <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">${item.email}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge ${item.role === 'admin' ? 'badge-admin' : 'badge-verified'}">${(item.role || 'donor').toUpperCase()}</span></td>
+            <td><strong style="color: var(--primary); font-size: 1.05rem;">${item.bloodGroup || 'O+'}</strong></td>
+            <td>${item.city || 'Sullia'}</td>
+            <td>${providerBadge}</td>
+            <td><span class="mono" style="font-weight: 700; color: #a1a1aa;">${item.loginCount || 1} logins</span></td>
+            <td>
+              <div class="mono" style="font-weight: 700; color: #34d399;">● ${timeAgo}</div>
+              <div class="mono" style="font-size: 0.68rem; color: var(--text-dim);">${fullTime}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function renderCoverage() {
       const container = document.getElementById('coverage-container');
       container.innerHTML = ALL_GROUPS.map(grp => {
-        const count = allUsers.filter(u => u.bloodGroup === grp && u.isVerified).length;
+        const count = allUsers.filter(u => u.bloodGroup === grp && u.isVerified && u.role === 'donor').length;
         let statusClass = count >= 2 ? 'healthy' : (count === 1 ? 'warning' : 'danger');
         let statusLabel = count >= 2 ? 'STABLE' : (count === 1 ? 'LOW' : 'CRITICAL');
         return `
@@ -847,6 +990,11 @@
 
         const avatar = user.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.name)}`;
 
+        const isGoogle = user.authProvider === 'google';
+        const providerBadge = isGoogle
+          ? `<span class="badge badge-google" style="font-size: 0.65rem;">Google</span>`
+          : `<span class="badge badge-email" style="font-size: 0.65rem;">Email</span>`;
+
         return `
           <tr>
             <td>
@@ -862,6 +1010,10 @@
             <td>
               <div>${user.city}</div>
               <div class="mono" style="font-size: 0.7rem; color: var(--text-dim);">${user.lat ? user.lat.toFixed(4) : '12.5649'}, ${user.lng ? user.lng.toFixed(4) : '75.3892'}</div>
+            </td>
+            <td>
+              <div>${providerBadge} <span class="mono" style="font-size: 0.72rem; color: #a1a1aa;">${user.loginCount || 1} logins</span></div>
+              <div class="mono" style="font-size: 0.68rem; color: #34d399; margin-top: 3px;">● ${formatTimeAgo(user.lastLoginAt)}</div>
             </td>
             <td class="mono">${user.phone || '-'}</td>
             <td>${user.donationsCount || 0}</td>
@@ -901,16 +1053,41 @@
 
     function renderLogs(logs) {
       const container = document.getElementById('activity-log-container');
-      if (logs.length === 0) {
-        container.innerHTML = '<span style="color:var(--text-dim);">No audit logs recorded yet.</span>';
+      if (!logs || logs.length === 0) {
+        container.innerHTML = '<span style="color:var(--text-dim); padding: 12px;">No audit logs recorded yet.</span>';
         return;
       }
-      container.innerHTML = logs.map(l => `
-        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: rgba(255,255,255,0.02); border-left: 2px solid var(--border-highlight);">
-          <span><strong style="color:var(--text);">${l.action}:</strong> ${l.details}</span>
-          <span style="color:var(--text-dim); font-size: 0.7rem;">${l.timestamp.substring(11, 19)}</span>
-        </div>
-      `).join('');
+
+      container.innerHTML = logs.map(l => {
+        let actionBadge = `<span class="badge" style="background:#27272a; color:#a1a1aa;">${l.action}</span>`;
+        if (l.action.includes('Login')) {
+          actionBadge = l.action.includes('Google')
+            ? `<span class="badge badge-google">Google Login</span>`
+            : (l.action.includes('Admin') ? `<span class="badge badge-admin">Admin Auth</span>` : `<span class="badge badge-email">Donor Login</span>`);
+        } else if (l.action.includes('Registration')) {
+          actionBadge = `<span class="badge badge-verified">New Registration</span>`;
+        } else if (l.action.includes('Request') || l.action.includes('Dispatch')) {
+          actionBadge = `<span class="badge badge-unverified">🚨 Dispatch</span>`;
+        } else if (l.action.includes('Donation')) {
+          actionBadge = `<span class="badge" style="background:rgba(220,38,38,0.2); color:#f87171; border:1px solid rgba(220,38,38,0.4);">🩸 Donation</span>`;
+        }
+
+        const timeStr = l.timestamp ? new Date(l.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+        const timeAgo = formatTimeAgo(l.timestamp);
+
+        return `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(255,255,255,0.02); border-left: 3px solid var(--border-highlight); border-radius: 4px; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              ${actionBadge}
+              <span style="color: var(--text); font-size: 0.82rem;">${l.details}</span>
+            </div>
+            <div style="text-align: right; white-space: nowrap;">
+              <span class="mono" style="color: #34d399; font-size: 0.72rem;">● ${timeAgo}</span>
+              <span class="mono" style="color: var(--text-dim); font-size: 0.68rem; margin-left: 6px;">${timeStr}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     async function setDonorVerification(id, isVerified) {
