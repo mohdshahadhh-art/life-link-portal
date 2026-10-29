@@ -1,0 +1,275 @@
+{
+  "config": {
+    "googleClientId": "",
+    "adminEmails": [
+      "admin@lifelink.com"
+    ],
+    "appName": "LifeLink Emergency Blood Portal"
+  },
+  "users": [
+    {
+      "id": "USR-ADMIN",
+      "email": "admin@lifelink.com",
+      "password": "admin123",
+      "name": "LifeLink Administrator",
+      "role": "admin",
+      "bloodGroup": "O+",
+      "city": "Mangalore",
+      "lat": 12.9141,
+      "lng": 74.8560,
+      "phone": "+91 98450 11223",
+      "picture": "https://api.dicebear.com/7.x/bottts/svg?seed=admin",
+      "isAvailable": true,
+      "lastDonationDate": null,
+      "isVerified": true,
+      "donationsCount": 8,
+      "authProvider": "local",
+      "donationHistory": [
+        {
+          "date": "2026-06-15",
+          "hospital": "Government District Hospital, Mangalore",
+          "livesHelped": 3
+        }
+      ]
+    },
+    {
+      "id": "USR-ASHA",
+      "email": "asha@demo.com",
+      "password": "x",
+      "name": "Asha Shetty",
+      "role": "donor",
+      "bloodGroup": "A+",
+      "city": "Sullia",
+      "lat": 12.5649,
+      "lng": 75.3892,
+      "phone": "+91 98451 23456",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Asha",
+      "isAvailable": true,
+      "lastDonationDate": "2026-07-05",
+      "isVerified": true,
+      "donationsCount": 3,
+      "authProvider": "local",
+      "donationHistory": [
+        {
+          "date": "2026-07-05",
+          "hospital": "KVG Medical College, Sullia",
+          "livesHelped": 3
+        },
+        {
+          "date": "2026-01-20",
+          "hospital": "Rotary Blood Bank, Puttur",
+          "livesHelped": 3
+        },
+        {
+          "date": "2025-08-15",
+          "hospital": "Red Cross Camp, Sullia",
+          "livesHelped": 3
+        }
+      ]
+    },
+    {
+      "id": "USR-RAVI",
+      "email": "ravi@demo.com",
+      "password": "x",
+      "name": "Ravi Kumar",
+      "role": "donor",
+      "bloodGroup": "O-",
+      "city": "Mangalore",
+      "lat": 12.8700,
+      "lng": 74.8800,
+      "phone": "+91 98452 34567",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Ravi",
+      "isAvailable": true,
+      "lastDonationDate": "2026-07-15",
+      "isVerified": true,
+      "donationsCount": 5,
+      "authProvider": "local",
+      "donationHistory": [
+        {
+          "date": "2026-07-15",
+          "hospital": "Father Muller Hospital, Mangalore",
+          "livesHelped": 3
+        },
+        {
+          "date": "2026-03-10",
+          "hospital": "Wenlock Hospital, Mangalore",
+          "livesHelped": 3
+        },
+        {
+          "date": "2025-11-05",
+          "hospital": "Red Cross Blood Bank",
+          "livesHelped": 3
+        }
+      ]
+    },
+    {
+      "id": "USR-MEERA",
+      "email": "meera@demo.com",
+      "password": "x",
+      "name": "Meera Nayak",
+      "role": "donor",
+      "bloodGroup": "B+",
+      "city": "Sullia",
+      "lat": 12.5520,
+      "lng": 75.3940,
+      "phone": "+91 98453 45678",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Meera",
+      "isAvailable": true,
+      "lastDonationDate": "2026-10-01",
+      "isVerified": false,
+      "donationsCount": 1,
+      "authProvider": "local",
+      "donationHistory": [
+        {
+          "date": "2026-10-01",
+          "hospital": "Primary Health Centre, Sullia",
+          "livesHelped": 3
+        }
+      ]
+    },
+    {
+      "id": "USR-PRADEEP",
+      "email": "pradeep@demo.com",
+      "password": "x",
+      "name": "Pradeep Hegde",
+      "role": "donor",
+      "bloodGroup": "A-",
+      "city": "Puttur",
+      "lat": 12.7667,
+      "lng": 75.2000,
+      "phone": "+91 98455 67890",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Pradeep",
+      "isAvailable": true,
+      "lastDonationDate": "2026-06-10",
+      "isVerified": true,
+      "donationsCount": 4,
+      "authProvider": "local",
+      "donationHistory": [
+        {
+          "date": "2026-06-10",
+          "hospital": "Adarsha Hospital, Puttur",
+          "livesHelped": 3
+        }
+      ]
+    },
+    {
+      "id": "USR-KAVYA",
+      "email": "kavya@demo.com",
+      "password": "x",
+      "name": "Kavya Rai",
+      "role": "donor",
+      "bloodGroup": "O+",
+      "city": "Sullia",
+      "lat": 12.5700,
+      "lng": 75.3850,
+      "phone": "+91 98456 78901",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Kavya",
+      "isAvailable": true,
+      "lastDonationDate": "2026-05-18",
+      "isVerified": true,
+      "donationsCount": 2,
+      "authProvider": "local",
+      "donationHistory": [
+        {
+          "date": "2026-05-18",
+          "hospital": "KVG Medical College, Sullia",
+          "livesHelped": 3
+        }
+      ]
+    },
+    {
+      "id": "USR-IMRAN",
+      "email": "imran@demo.com",
+      "password": "x",
+      "name": "Imran Khan",
+      "role": "donor",
+      "bloodGroup": "AB+",
+      "city": "Bangalore",
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "phone": "+91 98454 56789",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Imran",
+      "isAvailable": true,
+      "lastDonationDate": null,
+      "isVerified": true,
+      "donationsCount": 3,
+      "authProvider": "local",
+      "donationHistory": [
+        {
+          "date": "2026-04-12",
+          "hospital": "Victoria Hospital, Bangalore",
+          "livesHelped": 3
+        },
+        {
+          "date": "2025-12-01",
+          "hospital": "Manipal Hospital, Bangalore",
+          "livesHelped": 3
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "REQ-101",
+      "bloodGroup": "A+",
+      "units": 2,
+      "hospital": "KVG Medical College Hospital",
+      "city": "Sullia",
+      "lat": 12.5649,
+      "lng": 75.3892,
+      "urgency": "Critical",
+      "dateNeeded": "2026-10-29",
+      "contactName": "Dr. Praveen / Emergency Desk",
+      "contactPhone": "+91 82572 49100",
+      "postedBy": "admin@lifelink.com",
+      "status": "Open",
+      "timestamp": "2026-10-29T08:35:00.000Z"
+    },
+    {
+      "id": "REQ-102",
+      "bloodGroup": "O-",
+      "units": 1,
+      "hospital": "Government District Wenlock Hospital",
+      "city": "Mangalore",
+      "lat": 12.8700,
+      "lng": 74.8800,
+      "urgency": "Within 24 hours",
+      "dateNeeded": "2026-10-30",
+      "contactName": "Sister Mary (Blood Bank)",
+      "contactPhone": "+91 82424 23333",
+      "postedBy": "asha@demo.com",
+      "status": "Open",
+      "timestamp": "2026-10-29T06:00:00.000Z"
+    },
+    {
+      "id": "REQ-103",
+      "bloodGroup": "B+",
+      "units": 3,
+      "hospital": "Manipal Hospital, HAL",
+      "city": "Bangalore",
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "urgency": "Planned",
+      "dateNeeded": "2026-11-02",
+      "contactName": "Suresh Rao (Patient Attendant)",
+      "contactPhone": "+91 99001 22334",
+      "postedBy": "imran@demo.com",
+      "status": "Open",
+      "timestamp": "2026-10-28T15:00:00.000Z"
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": "LOG-1",
+      "timestamp": "2026-10-29T08:35:00.000Z",
+      "action": "Direct Emergency Dispatch",
+      "details": "A+ request broadcasted to 2 nearby donors within 15km of Sullia"
+    },
+    {
+      "id": "LOG-2",
+      "timestamp": "2026-10-29T08:00:00.000Z",
+      "action": "Donor Verification",
+      "details": "Asha Shetty was verified by Admin"
+    }
+  ]
+}

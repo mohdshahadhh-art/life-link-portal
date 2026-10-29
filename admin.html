@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLink // ADMIN COMMAND STATION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Google Identity Services Library -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121217;
+      --surface-elevated: #1a1a24;
+      --border: #27272a;
+      --border-highlight: #3f3f46;
+      --primary: #ff2a4b;
+      --primary-hover: #e11d48;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --info: #06b6d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .display { font-family: 'Space Grotesk', sans-serif; }
+
+    /* Top Telemetry Header */
+    .telemetry-bar {
+      background: #000000;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .status-pulse-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Admin Navbar */
+    .admin-navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      border: 1px solid transparent;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 0 15px rgba(255, 42, 75, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background: #272732;
+      border-color: var(--border-highlight);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+    .btn-danger:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Auth Gate Screen */
+    .auth-gate {
+      max-width: 440px;
+      margin: 60px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    .auth-gate::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--info));
+    }
+
+    .input-field {
+      width: 100%;
+      background: #09090b;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-field:focus {
+      border-color: var(--primary);
+    }
+
+    /* Navigation Tabs */
+    .admin-nav {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-tab:hover {
+      color: var(--text);
+    }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* KPI Metrics Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    /* Coverage Grid */
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .coverage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      border-top: 3px solid var(--border);
+    }
+    .coverage-card.healthy { border-top-color: var(--success); }
+    .coverage-card.warning { border-top-color: var(--warning); }
+    .coverage-card.danger { border-top-color: var(--primary); }
+
+    .coverage-blood-group {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Table Styles */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background: #0d0d11;
+      padding: 12px 16px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:hover { background: rgba(255,255,255,0.02); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-verified { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-unverified { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-admin { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
+
+    .avatar-sm {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Telemetry Strip -->
+  <div class="telemetry-bar mono">
+    <div>
+      <span class="status-pulse-dot"></span>
+      <span>SYS.STATION // LIFELINK ADMIN GATEWAY</span>
+    </div>
+    <div style="display: flex; gap: 16px;">
+      <span>LAT: 12.5649°N LNG: 75.3892°E</span>
+      <span id="admin-live-clock">00:00:00 UTC</span>
+      <a href="/" target="_blank" style="color: var(--primary); text-decoration: none;">Launch Public Portal ↗</a>
+    </div>
+  </div>
+
+  <!-- Admin Navbar -->
+  <header class="admin-navbar">
+    <div class="brand-group">
+      <span class="brand-badge mono">SECURE</span>
+      <div class="brand-title display">
+        LifeLink <span style="color: var(--primary);">Command Hub</span>
+      </div>
+    </div>
+    <div id="admin-user-info" style="display: flex; align-items: center; gap: 12px;">
+      <span id="admin-auth-status" class="mono" style="font-size: 0.8rem; color: var(--text-dim);">Gate Locked</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- 1. AUTH GATE SCREEN (Shown if not logged in as Admin) -->
+    <div id="admin-login-gate" class="auth-gate">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <div style="font-size: 2.2rem; margin-bottom: 8px;">🛡️</div>
+        <h2 class="display" style="font-size: 1.4rem;">Restricted Administrator Gate</h2>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;">
+          This area is isolated from the public customer portal. Authenticate with Administrator credentials to proceed.
+        </p>
+      </div>
+
+      <!-- Quick Demo Access -->
+      <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin-bottom: 20px; font-size: 0.8rem;">
+        <span class="mono" style="color: var(--text-muted);">PRE-CONFIGURED ADMIN CREDENTIALS:</span>
+        <div style="display: flex; gap: 8px; margin-top: 8px;">
+          <button class="btn btn-secondary btn-sm" onclick="quickFillAdmin()">🔑 Use admin@lifelink.com</button>
+        </div>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)">
+        <div style="margin-bottom: 14px;">
+          <label class="mono" style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 4px;">ADMIN EMAIL</label>
+          <input type="email" id="admin-input-email" class="input-field" required placeholder="admin@lifelink.com">
+        </div>
+        <div style="margin-bottom: 18px;">
+          <label class="mono" style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 4px;">SECURE PASSWORD</label>
+          <input type="password" id="admin-input-pass" class="input-field" required placeholder="admin123">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Authorize Access &rarr;
+        </button>
+      </form>
+
+      <div style="margin-top: 20px; text-align: center;">
+        <a href="/" style="color: var(--text-muted); font-size: 0.8rem; text-decoration: none;">&larr; Return to Customer & Donor Portal</a>
+      </div>
+    </div>
+
+    <!-- 2. AUTHENTICATED ADMIN DASHBOARD (Shown once authenticated) -->
+    <div id="admin-dashboard-view" style="display: none;">
+
+      <!-- Nav Tabs -->
+      <div class="admin-nav mono">
+        <button class="nav-tab active" onclick="switchTab('overview')">// 01 OVERVIEW & RADAR</button>
+        <button class="nav-tab" onclick="switchTab('donors')">// 02 DONOR DIRECTORY (<span id="tab-count-pending">0</span> PENDING)</button>
+        <button class="nav-tab" onclick="switchTab('requests')">// 03 EMERGENCY REQUESTS (<span id="tab-count-requests">0</span>)</button>
+        <button class="nav-tab" onclick="switchTab('settings')">// 04 GOOGLE OAUTH & CONFIG</button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW & RADAR -->
+      <div id="tab-pane-overview">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label mono">TOTAL REGISTERED DONORS</div>
+            <div class="kpi-value display" id="kpi-total-donors">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label mono">VERIFIED LIFESAVERS</div>
+            <div class="kpi-value display" style="color: var(--success);" id="kpi-verified-donors">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label mono">PENDING VERIFICATION QUEUE</div>
+            <div class="kpi-value display" style="color: var(--warning);" id="kpi-pending-donors">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label mono">ESTIMATED LIVES SAVED (~3X)</div>
+            <div class="kpi-value display" style="color: var(--primary);" id="kpi-lives-saved">0</div>
+          </div>
+        </div>
+
+        <!-- Blood Group Coverage Radar -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title display">Blood Group Stock & Volunteer Coverage</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Real-time count of active verified donors per biological blood group.</p>
+            </div>
+          </div>
+          <div class="coverage-grid" id="coverage-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Recent Audit Log -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title display">System Activity & Verification Log</h3>
+          </div>
+          <div id="activity-log-container" class="mono" style="font-size: 0.8rem; display: flex; flex-direction: column; gap: 8px;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DONOR MANAGEMENT -->
+      <div id="tab-pane-donors" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title display">Donor Verification & Role Directory</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Inspect donor profiles, approve verified badges, and manage administrative privileges.</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="donor-search-input" class="input-field" placeholder="Search by name, city, group..." style="width: 250px; font-size: 0.82rem;" oninput="renderDonorsTable()">
+              <select id="donor-filter-status" class="input-field" style="width: 150px; font-size: 0.82rem;" onchange="renderDonorsTable()">
+                <option value="ALL">All Donors</option>
+                <option value="PENDING">Pending Only</option>
+                <option value="VERIFIED">Verified Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Donor Info</th>
+                  <th>Group</th>
+                  <th>Location (Lat/Lng)</th>
+                  <th>Contact</th>
+                  <th>Donations</th>
+                  <th>Status</th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="donors-table-body">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: EMERGENCY REQUESTS -->
+      <div id="tab-pane-requests" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title display">Emergency Requests Dispatch Oversight</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Monitor live emergency broadcasts and automated donor matches.</p>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Blood Group</th>
+                  <th>Units</th>
+                  <th>Hospital & City</th>
+                  <th>Urgency</th>
+                  <th>Matching Donors</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="requests-table-body">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SETTINGS & CONFIG -->
+      <div id="tab-pane-settings" style="display: none;">
+        <div class="card" style="max-width: 800px;">
+          <div class="card-header">
+            <h3 class="card-title display">Google OAuth 2.0 & System Configuration</h3>
+          </div>
+
+          <form onsubmit="handleSaveConfig(event)">
+            <div style="margin-bottom: 18px;">
+              <label class="mono" style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 4px;">GOOGLE OAUTH CLIENT ID</label>
+              <input type="text" id="config-google-client-id" class="input-field mono" placeholder="xxxx.apps.googleusercontent.com">
+              <span style="font-size: 0.75rem; color: var(--text-dim); display: block; margin-top: 4px;">Authorized origin must be set to <code>http://localhost:3000</code> in Google Cloud Console.</span>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+              <label class="mono" style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 4px;">DESIGNATED ADMIN EMAILS</label>
+              <input type="text" id="config-admin-emails" class="input-field mono" placeholder="admin@lifelink.com, you@gmail.com">
+              <span style="font-size: 0.75rem; color: var(--text-dim); display: block; margin-top: 4px;">Comma separated list of emails that automatically receive Administrator rights on Google login.</span>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+              <button type="submit" class="btn btn-primary">Save Configuration</button>
+              <button type="button" class="btn btn-danger" onclick="resetDatabase()">Reset to Seed State</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    /**
+     * LifeLink Isolated Admin Controller
+     */
+    let currentAdmin = null;
+    let allUsers = [];
+    let allRequests = [];
+    let appConfig = {};
+
+    const ALL_GROUPS = ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'];
+
+    // Clock
+    setInterval(() => {
+      const el = document.getElementById('admin-live-clock');
+      if (el) el.innerText = new Date().toISOString().substring(11, 19) + ' UTC';
+    }, 1000);
+
+    // Initial check
+    window.addEventListener('DOMContentLoaded', async () => {
+      checkStoredSession();
+      await fetchConfig();
+    });
+
+    async function fetchConfig() {
+      try {
+        const res = await fetch('/api/config');
+        appConfig = await res.json();
+        if (appConfig.googleClientId) {
+          document.getElementById('config-google-client-id').value = appConfig.googleClientId;
+        }
+        if (appConfig.adminEmails) {
+          document.getElementById('config-admin-emails').value = appConfig.adminEmails.join(', ');
+        }
+      } catch (e) {}
+    }
+
+    function checkStoredSession() {
+      const userStr = localStorage.getItem('lifelink_admin_session');
+      if (userStr) {
+        try {
+          const user = JSON.parse(userStr);
+          if (user.role === 'admin') {
+            currentAdmin = user;
+            showDashboard();
+            return;
+          }
+        } catch(e) {}
+      }
+      showGate();
+    }
+
+    function showGate() {
+      document.getElementById('admin-login-gate').style.display = 'block';
+      document.getElementById('admin-dashboard-view').style.display = 'none';
+      document.getElementById('admin-auth-status').innerText = 'Gate Locked [RESTRICTED]';
+    }
+
+    function showDashboard() {
+      document.getElementById('admin-login-gate').style.display = 'none';
+      document.getElementById('admin-dashboard-view').style.display = 'block';
+      document.getElementById('admin-user-info').innerHTML = `
+        <span class="mono" style="font-size: 0.8rem; color: var(--success);">● Authorized: ${currentAdmin.email}</span>
+        <button class="btn btn-secondary btn-sm" onclick="logoutAdmin()">Lock / Logout</button>
+      `;
+      loadData();
+    }
+
+    function quickFillAdmin() {
+      document.getElementById('admin-input-email').value = 'admin@lifelink.com';
+      document.getElementById('admin-input-pass').value = 'admin123';
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-input-email').value.trim();
+      const password = document.getElementById('admin-input-pass').value;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.user) throw new Error(data.error || 'Authentication rejected');
+
+        if (data.user.role !== 'admin') {
+          alert('Access denied: Account is not an administrator.');
+          return;
+        }
+
+        currentAdmin = data.user;
+        localStorage.setItem('lifelink_admin_session', JSON.stringify(currentAdmin));
+        showToast('Access Granted to Admin Command Station.');
+        showDashboard();
+      } catch (err) {
+        // Fallback for static hosting demo
+        if (email.toLowerCase() === 'admin@lifelink.com' && password === 'admin123') {
+          currentAdmin = { email, role: 'admin', name: 'LifeLink Administrator' };
+          localStorage.setItem('lifelink_admin_session', JSON.stringify(currentAdmin));
+          showToast('Access Granted to Admin Command Station.');
+          showDashboard();
+          return;
+        }
+        alert('Authentication failed: ' + err.message);
+      }
+    }
+
+    function logoutAdmin() {
+      currentAdmin = null;
+      localStorage.removeItem('lifelink_admin_session');
+      showGate();
+      showToast('Administrator session locked.');
+    }
+
+    async function loadData() {
+      try {
+        const [usersRes, reqRes, statsRes] = await Promise.all([
+          fetch('/api/donors').then(r => r.json()),
+          fetch('/api/requests').then(r => r.json()),
+          fetch('/api/admin/stats').then(r => r.json())
+        ]);
+
+        allUsers = usersRes;
+        allRequests = reqRes;
+
+        renderKPIs(statsRes);
+        renderCoverage();
+        renderDonorsTable();
+        renderRequestsTable();
+        renderLogs(statsRes.activityLogs || []);
+      } catch (e) {
+        console.warn('Admin API not responding; using fallback seed data:', e);
+        const storedDonors = localStorage.getItem('lifelink_demo_donors');
+        const storedRequests = localStorage.getItem('lifelink_demo_requests');
+        allUsers = storedDonors ? JSON.parse(storedDonors) : [
+          { id: 'USR-ADMIN', email: 'admin@lifelink.com', name: 'LifeLink Administrator', role: 'admin', bloodGroup: 'O+', city: 'Mangalore', phone: '+91 98450 11223', isAvailable: true, isVerified: true, donationsCount: 8 },
+          { id: 'USR-ASHA', email: 'asha@demo.com', name: 'Asha Shetty', role: 'donor', bloodGroup: 'A+', city: 'Sullia', phone: '+91 98451 23456', isAvailable: true, isVerified: true, donationsCount: 3 },
+          { id: 'USR-RAVI', email: 'ravi@demo.com', name: 'Ravi Kumar', role: 'donor', bloodGroup: 'O-', city: 'Mangalore', phone: '+91 98452 34567', isAvailable: true, isVerified: true, donationsCount: 5 },
+          { id: 'USR-MEERA', email: 'meera@demo.com', name: 'Dr. Meera Rao', role: 'donor', bloodGroup: 'B+', city: 'Puttur', phone: '+91 98453 45678', isAvailable: true, isVerified: true, donationsCount: 2 },
+          { id: 'USR-PRADEEP', email: 'pradeep@demo.com', name: 'Pradeep Gowda', role: 'donor', bloodGroup: 'AB+', city: 'Sullia', phone: '+91 98454 56789', isAvailable: false, isVerified: false, donationsCount: 1 },
+          { id: 'USR-KAVYA', email: 'kavya@demo.com', name: 'Kavya Poojary', role: 'donor', bloodGroup: 'O+', city: 'Sullia', phone: '+91 98455 67890', isAvailable: true, isVerified: true, donationsCount: 4 }
+        ];
+        allRequests = storedRequests ? JSON.parse(storedRequests) : [
+          { id: 'REQ-101', bloodGroup: 'A+', units: 2, hospital: 'KVG Medical College Hospital', city: 'Sullia', contact: '+91 94481 00001', urgency: 'Critical', status: 'Open', timestamp: '2026-10-24T08:30:00Z' },
+          { id: 'REQ-102', bloodGroup: 'O-', units: 3, hospital: 'Wenlock District Hospital', city: 'Mangalore', contact: '+91 94482 00002', urgency: 'Within 24 hours', status: 'Open', timestamp: '2026-10-24T09:15:00Z' },
+          { id: 'REQ-103', bloodGroup: 'B+', units: 1, hospital: 'Adarsha Hospital', city: 'Puttur', contact: '+91 94483 00003', urgency: 'Critical', status: 'Open', timestamp: '2026-10-24T10:00:00Z' }
+        ];
+        const stats = {
+          totalDonors: allUsers.filter(u => u.role === 'donor').length,
+          verifiedDonors: allUsers.filter(u => u.role === 'donor' && u.isVerified).length,
+          pendingVerifications: allUsers.filter(u => u.role === 'donor' && !u.isVerified).length,
+          openRequests: allRequests.filter(r => r.status === 'Open').length,
+          livesSaved: allUsers.reduce((s, u) => s + ((u.donationsCount || 0) * 3), 0)
+        };
+        renderKPIs(stats);
+        renderCoverage();
+        renderDonorsTable();
+        renderRequestsTable();
+        renderLogs([]);
+      }
+    }
+
+    function renderKPIs(stats) {
+      document.getElementById('kpi-total-donors').innerText = stats.totalDonors || allUsers.length;
+      document.getElementById('kpi-verified-donors').innerText = stats.verifiedDonors || 0;
+      document.getElementById('kpi-pending-donors').innerText = stats.pendingVerifications || 0;
+      document.getElementById('kpi-lives-saved').innerText = stats.livesSaved || 0;
+
+      document.getElementById('tab-count-pending').innerText = stats.pendingVerifications || 0;
+      document.getElementById('tab-count-requests').innerText = allRequests.length;
+    }
+
+    function renderCoverage() {
+      const container = document.getElementById('coverage-container');
+      container.innerHTML = ALL_GROUPS.map(grp => {
+        const count = allUsers.filter(u => u.bloodGroup === grp && u.isVerified).length;
+        let statusClass = count >= 2 ? 'healthy' : (count === 1 ? 'warning' : 'danger');
+        let statusLabel = count >= 2 ? 'STABLE' : (count === 1 ? 'LOW' : 'CRITICAL');
+        return `
+          <div class="coverage-card ${statusClass}">
+            <div class="coverage-blood-group display">${grp}</div>
+            <div style="font-weight: 700; font-size: 0.9rem; margin: 4px 0;">${count} Donors</div>
+            <span class="mono" style="font-size: 0.68rem; color: var(--text-dim);">${statusLabel}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDonorsTable() {
+      const tbody = document.getElementById('donors-table-body');
+      const search = (document.getElementById('donor-search-input').value || '').toLowerCase();
+      const statusFilter = document.getElementById('donor-filter-status').value;
+
+      const filtered = allUsers.filter(u => {
+        if (statusFilter === 'PENDING' && u.isVerified) return false;
+        if (statusFilter === 'VERIFIED' && !u.isVerified) return false;
+        if (search) {
+          const hay = (u.name + ' ' + u.city + ' ' + u.bloodGroup + ' ' + u.email + ' ' + (u.phone || '')).toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      tbody.innerHTML = filtered.map(user => {
+        const verifyBadge = user.isVerified
+          ? `<span class="badge badge-verified">✓ VERIFIED</span>`
+          : `<span class="badge badge-unverified">⏳ AWAITING</span>`;
+
+        const verifyBtn = user.isVerified
+          ? `<button class="btn btn-secondary btn-sm" onclick="setDonorVerification('${user.id}', false)">Revoke</button>`
+          : `<button class="btn btn-primary btn-sm" onclick="setDonorVerification('${user.id}', true)">✓ Verify</button>`;
+
+        const roleBtn = user.role === 'admin'
+          ? `<button class="btn btn-secondary btn-sm" onclick="setDonorRole('${user.id}', 'donor')">Make Donor</button>`
+          : `<button class="btn btn-secondary btn-sm" onclick="setDonorRole('${user.id}', 'admin')">Make Admin</button>`;
+
+        const avatar = user.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.name)}`;
+
+        return `
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="${avatar}" class="avatar-sm">
+                <div>
+                  <div style="font-weight: 700;">${user.name}</div>
+                  <div class="mono" style="font-size: 0.72rem; color: var(--text-muted);">${user.email}</div>
+                </div>
+              </div>
+            </td>
+            <td><strong style="color: var(--primary); font-size: 1.1rem;">${user.bloodGroup}</strong></td>
+            <td>
+              <div>${user.city}</div>
+              <div class="mono" style="font-size: 0.7rem; color: var(--text-dim);">${user.lat ? user.lat.toFixed(4) : '12.5649'}, ${user.lng ? user.lng.toFixed(4) : '75.3892'}</div>
+            </td>
+            <td class="mono">${user.phone || '-'}</td>
+            <td>${user.donationsCount || 0}</td>
+            <td>${verifyBadge}</td>
+            <td><span class="badge ${user.role === 'admin' ? 'badge-admin' : 'badge-verified'}">${user.role.toUpperCase()}</span></td>
+            <td>
+              <div style="display: flex; gap: 4px;">
+                ${verifyBtn}
+                ${roleBtn}
+                <button class="btn btn-danger btn-sm" onclick="deleteDonor('${user.id}')">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderRequestsTable() {
+      const tbody = document.getElementById('requests-table-body');
+      tbody.innerHTML = allRequests.map(r => `
+        <tr>
+          <td><strong style="font-size: 1.2rem; color: var(--primary);">${r.bloodGroup}</strong></td>
+          <td>${r.units} Units</td>
+          <td>
+            <div style="font-weight: 700;">${r.hospital}</div>
+            <div class="mono" style="font-size: 0.72rem; color: var(--text-dim);">📍 ${r.city}</div>
+          </td>
+          <td><span class="badge ${r.urgency === 'Critical' ? 'badge-unverified' : 'badge-verified'}">${r.urgency}</span></td>
+          <td><span class="mono" style="color: var(--success); font-weight: 700;">3 Matched</span></td>
+          <td>${r.status === 'Fulfilled' ? '<span class="badge badge-verified">FULFILLED</span>' : '<span class="badge" style="background:#27272a;">OPEN</span>'}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" onclick="deleteRequest('${r.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderLogs(logs) {
+      const container = document.getElementById('activity-log-container');
+      if (logs.length === 0) {
+        container.innerHTML = '<span style="color:var(--text-dim);">No audit logs recorded yet.</span>';
+        return;
+      }
+      container.innerHTML = logs.map(l => `
+        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: rgba(255,255,255,0.02); border-left: 2px solid var(--border-highlight);">
+          <span><strong style="color:var(--text);">${l.action}:</strong> ${l.details}</span>
+          <span style="color:var(--text-dim); font-size: 0.7rem;">${l.timestamp.substring(11, 19)}</span>
+        </div>
+      `).join('');
+    }
+
+    async function setDonorVerification(id, isVerified) {
+      await fetch(`/api/donors/${id}/verify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isVerified })
+      });
+      showToast(`Donor status updated to ${isVerified ? 'VERIFIED' : 'UNVERIFIED'}`);
+      loadData();
+    }
+
+    async function setDonorRole(id, role) {
+      await fetch(`/api/donors/${id}/role`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role })
+      });
+      showToast(`User role updated to ${role.toUpperCase()}`);
+      loadData();
+    }
+
+    async function deleteDonor(id) {
+      if (!confirm('Remove this donor record?')) return;
+      await fetch(`/api/donors/${id}`, { method: 'DELETE' });
+      showToast('Donor deleted.');
+      loadData();
+    }
+
+    async function deleteRequest(id) {
+      if (!confirm('Delete this blood request?')) return;
+      await fetch(`/api/requests/${id}`, { method: 'DELETE' });
+      showToast('Request deleted.');
+      loadData();
+    }
+
+    async function handleSaveConfig(e) {
+      e.preventDefault();
+      const googleClientId = document.getElementById('config-google-client-id').value.trim();
+      const adminEmails = document.getElementById('config-admin-emails').value.split(',').map(s => s.trim()).filter(Boolean);
+
+      await fetch('/api/admin/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ googleClientId, adminEmails })
+      });
+      showToast('Settings saved to server configuration.');
+    }
+
+    async function resetDatabase() {
+      if (!confirm('Reset all donors and requests to seed demonstration state?')) return;
+      await fetch('/api/admin/reset', { method: 'POST' });
+      showToast('Database reset to defaults.');
+      loadData();
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('[id^="tab-pane-"]').forEach(p => p.style.display = 'none');
+
+      event.target.classList.add('active');
+      const target = document.getElementById(`tab-pane-${name}`);
+      if (target) target.style.display = 'block';
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'toast mono';
+      t.innerText = msg;
+      container.appendChild(t);
+      setTimeout(() => t.remove(), 3500);
+    }
+  </script>
+</body>
+</html>
