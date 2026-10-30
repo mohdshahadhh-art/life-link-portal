@@ -380,8 +380,8 @@
       "donationsCount": 0,
       "authProvider": "google",
       "donationHistory": [],
-      "lastLoginAt": "2026-10-29T17:35:18.346Z",
-      "loginCount": 11,
+      "lastLoginAt": "2026-10-30T03:01:35.200Z",
+      "loginCount": 12,
       "lastLoginProvider": "google",
       "medicalScreening": {
         "passed": false,
@@ -429,6 +429,60 @@
   ],
   "requests": [],
   "activityLogs": [
+    {
+      "id": "LOG-1793329443572",
+      "timestamp": "2026-10-30T03:04:03.572Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-450 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793329436599",
+      "timestamp": "2026-10-30T03:03:56.599Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-244 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793329335080",
+      "timestamp": "2026-10-30T03:02:15.080Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 5 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793329326040",
+      "timestamp": "2026-10-30T03:02:06.040Z",
+      "action": "Config Updated",
+      "details": "Admin updated Google OAuth configuration & admin email settings"
+    },
+    {
+      "id": "LOG-1793329311041",
+      "timestamp": "2026-10-30T03:01:51.041Z",
+      "action": "Emergency Request",
+      "details": "B+ needed at kvg, xx"
+    },
+    {
+      "id": "LOG-1793329295204",
+      "timestamp": "2026-10-30T03:01:35.204Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
+    {
+      "id": "LOG-1793329210976",
+      "timestamp": "2026-10-30T03:00:10.976Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793329203526",
+      "timestamp": "2026-10-30T03:00:03.526Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793329097961",
+      "timestamp": "2026-10-30T02:58:17.961Z",
+      "action": "Emergency Request",
+      "details": "A+ needed at kvg, puttur"
+    },
     {
       "id": "LOG-1793296405447",
       "timestamp": "2026-10-29T17:53:25.447Z",
