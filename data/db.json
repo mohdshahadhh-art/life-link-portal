@@ -31,8 +31,8 @@
           "livesHelped": 3
         }
       ],
-      "lastLoginAt": "2026-10-29T09:46:38.453Z",
-      "loginCount": 16,
+      "lastLoginAt": "2026-10-30T10:32:26.149Z",
+      "loginCount": 18,
       "lastLoginProvider": "email",
       "medicalScreening": {
         "passed": true,
@@ -375,13 +375,19 @@
       "city": "Sullia",
       "phone": "6360653869",
       "isAvailable": true,
-      "lastDonationDate": null,
+      "lastDonationDate": "2026-10-30",
       "isVerified": false,
-      "donationsCount": 0,
+      "donationsCount": 1,
       "authProvider": "google",
-      "donationHistory": [],
-      "lastLoginAt": "2026-10-30T03:01:35.200Z",
-      "loginCount": 12,
+      "donationHistory": [
+        {
+          "date": "2026-10-30",
+          "hospital": "General Hospital",
+          "livesHelped": 3
+        }
+      ],
+      "lastLoginAt": "2026-10-30T10:27:37.998Z",
+      "loginCount": 17,
       "lastLoginProvider": "google",
       "medicalScreening": {
         "passed": false,
@@ -425,10 +431,457 @@
         }
       },
       "donationHistory": []
+    },
+    {
+      "id": "USR-7723",
+      "name": "hunaishhhh",
+      "email": "mahammadunais313@gmail.com",
+      "password": "$2b$10$lcvj.SsGcoVrHAxnWCchI.m8ZC8vhXCDg7VdH4ZRk9Q0KK6rOnN7G",
+      "bloodGroup": "A+",
+      "city": "sullia",
+      "phone": "+919632449862",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=hunaishhhh",
+      "role": "donor",
+      "isAvailable": true,
+      "lastDonationDate": null,
+      "isVerified": false,
+      "donationsCount": 0,
+      "authProvider": "local",
+      "lastLoginProvider": "email",
+      "lastLoginAt": "2026-10-30T03:37:45.415Z",
+      "loginCount": 1,
+      "medicalScreening": {
+        "passed": true,
+        "screenedAt": "2026-10-30T03:37:45.415Z",
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      },
+      "donationHistory": []
+    },
+    {
+      "id": "USR-9474",
+      "name": "Mahammad Unais",
+      "email": "reddragon123x@gmail.com",
+      "password": "$2b$10$4x9sX0HaOfQ7ZBe.4EAU7.xl1It1fYCMpZWtz4GpdPDb6QuJIhAOO",
+      "bloodGroup": "O-",
+      "city": "Sullia",
+      "phone": "9632449862",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=Mahammad%20Unais",
+      "role": "donor",
+      "isAvailable": true,
+      "lastDonationDate": null,
+      "isVerified": false,
+      "donationsCount": 0,
+      "authProvider": "local",
+      "lastLoginProvider": "email",
+      "lastLoginAt": "2026-10-30T04:20:43.665Z",
+      "loginCount": 1,
+      "medicalScreening": {
+        "passed": true,
+        "screenedAt": "2026-10-30T04:20:43.665Z",
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      },
+      "donationHistory": []
+    },
+    {
+      "id": "USR-7183",
+      "name": "MOHAMMED SHAHAD",
+      "email": "fgg2663010@gmail.com",
+      "password": "$2b$10$feOMvBTl8o2stkad82t4NOMDWiDZO9sbU7kjrAThd7BasR1W1Ar8m",
+      "bloodGroup": "A+",
+      "city": "puttur",
+      "phone": "+916360653869",
+      "picture": "https://api.dicebear.com/7.x/avataaars/svg?seed=MOHAMMED%20SHAHAD",
+      "role": "donor",
+      "isAvailable": true,
+      "lastDonationDate": null,
+      "isVerified": false,
+      "donationsCount": 0,
+      "authProvider": "local",
+      "lastLoginProvider": "email",
+      "lastLoginAt": "2026-10-30T09:45:53.633Z",
+      "loginCount": 1,
+      "medicalScreening": {
+        "passed": true,
+        "screenedAt": "2026-10-30T09:45:53.633Z",
+        "checklist": {
+          "age18to65": true,
+          "weightOver50": true,
+          "healthyNow": true,
+          "noTattoos6Months": true,
+          "noRecentSurgery": true
+        }
+      },
+      "donationHistory": []
     }
   ],
-  "requests": [],
+  "requests": [
+    {
+      "id": "REQ-835",
+      "bloodGroup": "A+",
+      "units": 10,
+      "hospital": "kvg",
+      "city": "sulli",
+      "urgency": "Critical",
+      "contactName": "MOHAMMED SHAHAD",
+      "contactPhone": "+916360653869",
+      "postedBy": "mohdshahadhh@gmail.com",
+      "status": "Open",
+      "timestamp": "2026-10-30T10:30:51.729Z"
+    },
+    {
+      "id": "REQ-244",
+      "bloodGroup": "B+",
+      "units": 2,
+      "hospital": "kvg medical",
+      "city": "sulliua",
+      "urgency": "Critical",
+      "contactName": "MOHAMMED SHAHAD",
+      "contactPhone": "+916360653869",
+      "postedBy": "mohdshahadhh@gmail.com",
+      "status": "Open",
+      "timestamp": "2026-10-30T10:07:36.291Z"
+    },
+    {
+      "id": "REQ-963",
+      "bloodGroup": "B+",
+      "units": 2,
+      "hospital": "kvg",
+      "city": "puttur",
+      "urgency": "Critical",
+      "contactName": "MOHAMMED SHAHAD",
+      "contactPhone": "+916360653869",
+      "postedBy": "fgg2663010@gmail.com",
+      "status": "Open",
+      "timestamp": "2026-10-30T09:46:52.465Z"
+    },
+    {
+      "id": "REQ-797",
+      "bloodGroup": "B+",
+      "units": 2,
+      "hospital": "kvg",
+      "city": "puttur",
+      "urgency": "Critical",
+      "contactName": "MOHAMMED SHAHAD",
+      "contactPhone": "+916360653869",
+      "postedBy": "fgg2663010@gmail.com",
+      "status": "Open",
+      "timestamp": "2026-10-30T09:46:07.422Z"
+    },
+    {
+      "id": "REQ-990",
+      "bloodGroup": "B+",
+      "units": 2,
+      "hospital": "kvg",
+      "city": "puttur",
+      "urgency": "Critical",
+      "contactName": "MOHAMMED SHAHAD",
+      "contactPhone": "+916360653869",
+      "postedBy": "mohdshahadhh@gmail.com",
+      "status": "Open",
+      "timestamp": "2026-10-30T09:43:30.678Z"
+    }
+  ],
   "activityLogs": [
+    {
+      "id": "LOG-1793356455515",
+      "timestamp": "2026-10-30T10:34:15.515Z",
+      "action": "Donation Logged",
+      "details": "Mohammed Shahad donated blood (+3 lives helped)"
+    },
+    {
+      "id": "LOG-1793356346154",
+      "timestamp": "2026-10-30T10:32:26.154Z",
+      "action": "Admin Login",
+      "details": "LifeLink Administrator authenticated into Admin Command Station"
+    },
+    {
+      "id": "LOG-1793356278130",
+      "timestamp": "2026-10-30T10:31:18.130Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 8 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793356251732",
+      "timestamp": "2026-10-30T10:30:51.732Z",
+      "action": "Emergency Request",
+      "details": "A+ needed at kvg, sulli"
+    },
+    {
+      "id": "LOG-1793356058002",
+      "timestamp": "2026-10-30T10:27:38.002Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
+    {
+      "id": "LOG-1793354884870",
+      "timestamp": "2026-10-30T10:08:04.870Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 6 donors within 15km via SMS, WhatsApp & Email for kvg medical"
+    },
+    {
+      "id": "LOG-1793354870240",
+      "timestamp": "2026-10-30T10:07:50.240Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793354856296",
+      "timestamp": "2026-10-30T10:07:36.297Z",
+      "action": "Emergency Request",
+      "details": "B+ needed at kvg medical, sulliua"
+    },
+    {
+      "id": "LOG-1793354782429",
+      "timestamp": "2026-10-30T10:06:22.429Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
+    {
+      "id": "LOG-1793354761512",
+      "timestamp": "2026-10-30T10:06:01.512Z",
+      "action": "Admin Login",
+      "details": "LifeLink Administrator authenticated into Admin Command Station"
+    },
+    {
+      "id": "LOG-1793353625730",
+      "timestamp": "2026-10-30T09:47:05.730Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353621125",
+      "timestamp": "2026-10-30T09:47:01.125Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353612467",
+      "timestamp": "2026-10-30T09:46:52.467Z",
+      "action": "Emergency Request",
+      "details": "B+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793353582141",
+      "timestamp": "2026-10-30T09:46:22.141Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353578686",
+      "timestamp": "2026-10-30T09:46:18.686Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353575550",
+      "timestamp": "2026-10-30T09:46:15.550Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353567426",
+      "timestamp": "2026-10-30T09:46:07.426Z",
+      "action": "Emergency Request",
+      "details": "B+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793353553635",
+      "timestamp": "2026-10-30T09:45:53.635Z",
+      "action": "Donor Registration",
+      "details": "MOHAMMED SHAHAD (A+, puttur) registered (Awaiting verification)"
+    },
+    {
+      "id": "LOG-1793353418385",
+      "timestamp": "2026-10-30T09:43:38.385Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353410681",
+      "timestamp": "2026-10-30T09:43:30.682Z",
+      "action": "Emergency Request",
+      "details": "B+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793353404928",
+      "timestamp": "2026-10-30T09:43:24.928Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-532 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793353400922",
+      "timestamp": "2026-10-30T09:43:20.922Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-443 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793353398382",
+      "timestamp": "2026-10-30T09:43:18.383Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-734 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793353381702",
+      "timestamp": "2026-10-30T09:43:01.702Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353371763",
+      "timestamp": "2026-10-30T09:42:51.763Z",
+      "action": "Emergency Request",
+      "details": "B+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793353364222",
+      "timestamp": "2026-10-30T09:42:44.222Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-630 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793353357636",
+      "timestamp": "2026-10-30T09:42:37.636Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353349925",
+      "timestamp": "2026-10-30T09:42:29.925Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353335839",
+      "timestamp": "2026-10-30T09:42:15.839Z",
+      "action": "Emergency Request",
+      "details": "A+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793353321545",
+      "timestamp": "2026-10-30T09:42:01.545Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353313246",
+      "timestamp": "2026-10-30T09:41:53.246Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353262027",
+      "timestamp": "2026-10-30T09:41:02.027Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
+    {
+      "id": "LOG-1793353157214",
+      "timestamp": "2026-10-30T09:39:17.214Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353147312",
+      "timestamp": "2026-10-30T09:39:07.312Z",
+      "action": "Emergency Request",
+      "details": "A+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793353126550",
+      "timestamp": "2026-10-30T09:38:46.550Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353102651",
+      "timestamp": "2026-10-30T09:38:22.651Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353091137",
+      "timestamp": "2026-10-30T09:38:11.137Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 0 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793353049511",
+      "timestamp": "2026-10-30T09:37:29.511Z",
+      "action": "Emergency Request",
+      "details": "B+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793339406217",
+      "timestamp": "2026-10-30T05:50:06.217Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-284 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793339403541",
+      "timestamp": "2026-10-30T05:50:03.541Z",
+      "action": "Request Deleted",
+      "details": "Request REQ-497 was removed by Admin"
+    },
+    {
+      "id": "LOG-1793339356603",
+      "timestamp": "2026-10-30T05:49:16.603Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 7 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793339345687",
+      "timestamp": "2026-10-30T05:49:05.687Z",
+      "action": "Emergency Request",
+      "details": "A+ needed at kvg, puttur"
+    },
+    {
+      "id": "LOG-1793339289344",
+      "timestamp": "2026-10-30T05:48:09.344Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
+    {
+      "id": "LOG-1793334043668",
+      "timestamp": "2026-10-30T04:20:43.668Z",
+      "action": "Donor Registration",
+      "details": "Mahammad Unais (O-, Sullia) registered (Awaiting verification)"
+    },
+    {
+      "id": "LOG-1793331564718",
+      "timestamp": "2026-10-30T03:39:24.718Z",
+      "action": "Multi-Channel Dispatch",
+      "details": "Dispatched alerts to 6 donors within 15km via SMS, WhatsApp & Email for kvg"
+    },
+    {
+      "id": "LOG-1793331528430",
+      "timestamp": "2026-10-30T03:38:48.430Z",
+      "action": "Emergency Request",
+      "details": "A+ needed at kvg, sullia"
+    },
+    {
+      "id": "LOG-1793331487305",
+      "timestamp": "2026-10-30T03:38:07.305Z",
+      "action": "Google OAuth Login",
+      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
+    },
+    {
+      "id": "LOG-1793331465419",
+      "timestamp": "2026-10-30T03:37:45.419Z",
+      "action": "Donor Registration",
+      "details": "hunaishhhh (A+, sullia) registered (Awaiting verification)"
+    },
     {
       "id": "LOG-1793329443572",
       "timestamp": "2026-10-30T03:04:03.572Z",
@@ -440,294 +893,6 @@
       "timestamp": "2026-10-30T03:03:56.599Z",
       "action": "Request Deleted",
       "details": "Request REQ-244 was removed by Admin"
-    },
-    {
-      "id": "LOG-1793329335080",
-      "timestamp": "2026-10-30T03:02:15.080Z",
-      "action": "Multi-Channel Dispatch",
-      "details": "Dispatched alerts to 5 donors within 15km via SMS, WhatsApp & Email for kvg"
-    },
-    {
-      "id": "LOG-1793329326040",
-      "timestamp": "2026-10-30T03:02:06.040Z",
-      "action": "Config Updated",
-      "details": "Admin updated Google OAuth configuration & admin email settings"
-    },
-    {
-      "id": "LOG-1793329311041",
-      "timestamp": "2026-10-30T03:01:51.041Z",
-      "action": "Emergency Request",
-      "details": "B+ needed at kvg, xx"
-    },
-    {
-      "id": "LOG-1793329295204",
-      "timestamp": "2026-10-30T03:01:35.204Z",
-      "action": "Google OAuth Login",
-      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
-    },
-    {
-      "id": "LOG-1793329210976",
-      "timestamp": "2026-10-30T03:00:10.976Z",
-      "action": "Multi-Channel Dispatch",
-      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
-    },
-    {
-      "id": "LOG-1793329203526",
-      "timestamp": "2026-10-30T03:00:03.526Z",
-      "action": "Multi-Channel Dispatch",
-      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
-    },
-    {
-      "id": "LOG-1793329097961",
-      "timestamp": "2026-10-30T02:58:17.961Z",
-      "action": "Emergency Request",
-      "details": "A+ needed at kvg, puttur"
-    },
-    {
-      "id": "LOG-1793296405447",
-      "timestamp": "2026-10-29T17:53:25.447Z",
-      "action": "Request Deleted",
-      "details": "Request REQ-103 was removed by Admin"
-    },
-    {
-      "id": "LOG-1793296402641",
-      "timestamp": "2026-10-29T17:53:22.641Z",
-      "action": "Request Deleted",
-      "details": "Request REQ-102 was removed by Admin"
-    },
-    {
-      "id": "LOG-1793296399365",
-      "timestamp": "2026-10-29T17:53:19.365Z",
-      "action": "Request Deleted",
-      "details": "Request REQ-101 was removed by Admin"
-    },
-    {
-      "id": "LOG-1793296396211",
-      "timestamp": "2026-10-29T17:53:16.211Z",
-      "action": "Request Deleted",
-      "details": "Request REQ-572 was removed by Admin"
-    },
-    {
-      "id": "LOG-1793296393262",
-      "timestamp": "2026-10-29T17:53:13.262Z",
-      "action": "Request Deleted",
-      "details": "Request REQ-690 was removed by Admin"
-    },
-    {
-      "id": "LOG-1793296390182",
-      "timestamp": "2026-10-29T17:53:10.182Z",
-      "action": "Request Deleted",
-      "details": "Request REQ-808 was removed by Admin"
-    },
-    {
-      "id": "LOG-1793296387492",
-      "timestamp": "2026-10-29T17:53:07.492Z",
-      "action": "Request Deleted",
-      "details": "Request REQ-211 was removed by Admin"
-    },
-    {
-      "id": "LOG-1793296378954",
-      "timestamp": "2026-10-29T17:52:58.954Z",
-      "action": "Multi-Channel Dispatch",
-      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
-    },
-    {
-      "id": "LOG-1793296359748",
-      "timestamp": "2026-10-29T17:52:39.748Z",
-      "action": "Multi-Channel Dispatch",
-      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
-    },
-    {
-      "id": "LOG-1793296320624",
-      "timestamp": "2026-10-29T17:52:00.624Z",
-      "action": "Emergency Request",
-      "details": "A+ needed at kvg, puttur"
-    },
-    {
-      "id": "LOG-1793296306762",
-      "timestamp": "2026-10-29T17:51:46.762Z",
-      "action": "Emergency Request",
-      "details": "A+ needed at kvg, puttur"
-    },
-    {
-      "id": "LOG-1793296245994",
-      "timestamp": "2026-10-29T17:50:45.994Z",
-      "action": "Donor Registration",
-      "details": "shahd (B+, puttur) registered (Awaiting verification)"
-    },
-    {
-      "id": "LOG-1793295929096",
-      "timestamp": "2026-10-29T17:45:29.096Z",
-      "action": "Multi-Channel Dispatch",
-      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
-    },
-    {
-      "id": "LOG-1793295893209",
-      "timestamp": "2026-10-29T17:44:53.209Z",
-      "action": "Emergency Request",
-      "details": "A+ needed at kvg, puttur"
-    },
-    {
-      "id": "LOG-1793295477312",
-      "timestamp": "2026-10-29T17:37:57.312Z",
-      "action": "Multi-Channel Dispatch",
-      "details": "Dispatched alerts to 1 donors within 15km via SMS, WhatsApp & Email for kvg"
-    },
-    {
-      "id": "LOG-1793295452217",
-      "timestamp": "2026-10-29T17:37:32.217Z",
-      "action": "Verification Change",
-      "details": "Meera Nayak verification set to true"
-    },
-    {
-      "id": "LOG-1793295339521",
-      "timestamp": "2026-10-29T17:35:39.521Z",
-      "action": "Emergency Request",
-      "details": "A+ needed at kvg, puttur"
-    },
-    {
-      "id": "LOG-1793295318349",
-      "timestamp": "2026-10-29T17:35:18.349Z",
-      "action": "Google OAuth Login",
-      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
-    },
-    {
-      "id": "LOG-1793292541289",
-      "timestamp": "2026-10-29T16:49:01.289Z",
-      "action": "Multi-Channel Dispatch",
-      "details": "Dispatched alerts to 5 donors within 15km via SMS, WhatsApp & Email for KVG Medical College Hospital"
-    },
-    {
-      "id": "LOG-1793292528844",
-      "timestamp": "2026-10-29T16:48:48.844Z",
-      "action": "Medical Pre-Screening",
-      "details": "Asha Shetty completed pre-screening: FLAGGED"
-    },
-    {
-      "id": "LOG-1793292528828",
-      "timestamp": "2026-10-29T16:48:48.828Z",
-      "action": "Donor Login",
-      "details": "Asha Shetty (A+, Sullia) logged in via Email/Password"
-    },
-    {
-      "id": "LOG-1793292472330",
-      "timestamp": "2026-10-29T16:47:52.330Z",
-      "action": "Multi-Channel Dispatch",
-      "details": "Dispatched alerts to 5 donors within 15km via SMS, WhatsApp & Email for KVG Medical College Hospital"
-    },
-    {
-      "id": "LOG-1793292433608",
-      "timestamp": "2026-10-29T16:47:13.608Z",
-      "action": "Medical Pre-Screening",
-      "details": "Asha Shetty completed pre-screening: FLAGGED"
-    },
-    {
-      "id": "LOG-1793292433585",
-      "timestamp": "2026-10-29T16:47:13.585Z",
-      "action": "Donor Login",
-      "details": "Asha Shetty (A+, Sullia) logged in via Email/Password"
-    },
-    {
-      "id": "LOG-1793292188928",
-      "timestamp": "2026-10-29T16:43:08.928Z",
-      "action": "Multi-Channel Dispatch",
-      "details": "Dispatched alerts to 5 donors within 15km via SMS, WhatsApp & Email for KVG Medical College Hospital"
-    },
-    {
-      "id": "LOG-1793292149217",
-      "timestamp": "2026-10-29T16:42:29.217Z",
-      "action": "Medical Pre-Screening",
-      "details": "Asha Shetty completed pre-screening: FLAGGED"
-    },
-    {
-      "id": "LOG-1793269653129",
-      "timestamp": "2026-10-29T10:27:33.129Z",
-      "action": "Google OAuth Login",
-      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
-    },
-    {
-      "id": "LOG-1793268134922",
-      "timestamp": "2026-10-29T10:02:14.922Z",
-      "action": "Google OAuth Login",
-      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
-    },
-    {
-      "id": "LOG-1793267198456",
-      "timestamp": "2026-10-29T09:46:38.456Z",
-      "action": "Admin Login",
-      "details": "LifeLink Administrator authenticated into Admin Command Station"
-    },
-    {
-      "id": "LOG-1793267049595",
-      "timestamp": "2026-10-29T09:44:09.595Z",
-      "action": "Google OAuth Login",
-      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
-    },
-    {
-      "id": "LOG-1793266974820",
-      "timestamp": "2026-10-29T09:42:54.820Z",
-      "action": "Config Updated",
-      "details": "Admin updated Google OAuth configuration & admin email settings"
-    },
-    {
-      "id": "LOG-1793255560658",
-      "timestamp": "2026-10-29T06:32:40.658Z",
-      "action": "Google OAuth Login",
-      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) logged in with Google"
-    },
-    {
-      "id": "LOG-1793252714552",
-      "timestamp": "2026-10-29T05:45:14.552Z",
-      "action": "Donor Login",
-      "details": "Asha Shetty (A+, Sullia) logged in via Email/Password"
-    },
-    {
-      "id": "LOG-1793251857258",
-      "timestamp": "2026-10-29T05:30:57.258Z",
-      "action": "Admin Login",
-      "details": "LifeLink Administrator authenticated into Command Station"
-    },
-    {
-      "id": "LOG-1793251017258",
-      "timestamp": "2026-10-29T05:16:57.258Z",
-      "action": "Google OAuth Login",
-      "details": "Mohammed Shahad (mohdshahadhh@gmail.com) authenticated with Google OAuth 2.0"
-    },
-    {
-      "id": "LOG-1793249037258",
-      "timestamp": "2026-10-29T04:43:57.258Z",
-      "action": "Donor Login",
-      "details": "Asha Shetty (A+, Sullia) logged in via Email/Password"
-    },
-    {
-      "id": "LOG-1793243937258",
-      "timestamp": "2026-10-29T03:18:57.258Z",
-      "action": "Donor Login",
-      "details": "Ravi Kumar (O-, Mangalore) logged in via Email/Password"
-    },
-    {
-      "id": "LOG-1793241537258",
-      "timestamp": "2026-10-29T02:38:57.258Z",
-      "action": "Direct Emergency Dispatch",
-      "details": "Urgent A+ request broadcasted to 2 matching donors near KVG Hospital, Sullia"
-    },
-    {
-      "id": "LOG-1793233137258",
-      "timestamp": "2026-10-29T00:18:57.258Z",
-      "action": "Donor Login",
-      "details": "Kavya Poojary (O+, Sullia) logged in via Email"
-    },
-    {
-      "id": "LOG-1793229537258",
-      "timestamp": "2026-10-28T23:18:57.258Z",
-      "action": "Donation Logged",
-      "details": "Kavya Poojary recorded 1 unit whole blood donation at Sullia Government Hospital"
-    },
-    {
-      "id": "LOG-1793216337258",
-      "timestamp": "2026-10-28T19:38:57.258Z",
-      "action": "Donor Verification",
-      "details": "Asha Shetty verification approved by Administrator"
     }
   ],
   "bloodBanks": [
